@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/device_id.dart';
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/feat/auth/login_service.dart';
-import 'package:flutter_application_1/feat/user/user_service.dart';
-import 'package:flutter_application_1/screens/edit_profile_screen.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/screens/settings_screen.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
-import 'package:flutter_application_1/widgets/confirm_logout_dialog.dart';
-import 'package:flutter_application_1/widgets/profile_avatar.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/device_id.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/feat/auth/login_service.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
+import 'package:dompetiq/screens/edit_profile_screen.dart';
+import 'package:dompetiq/screens/login_screen.dart';
+import 'package:dompetiq/screens/settings_screen.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
+import 'package:dompetiq/widgets/confirm_logout_dialog.dart';
+import 'package:dompetiq/widgets/profile_avatar.dart';
 
 class ProfileScreen extends StatefulWidget {
   final VoidCallback? onDataReset;

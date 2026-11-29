@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/feat/report/report_service.dart';
-import 'package:flutter_application_1/widgets/app_section_header.dart';
-import 'package:flutter_application_1/widgets/app_bottom_nav.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/feat/report/report_service.dart';
+import 'package:dompetiq/widgets/app_section_header.dart';
+import 'package:dompetiq/widgets/app_bottom_nav.dart';
 
 const _months = [
   'January',

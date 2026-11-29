@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/device_id.dart';
-import 'package:flutter_application_1/feat/auth/login_service.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/screens/device_limit_screen.dart';
-import 'package:flutter_application_1/screens/pin_verification_screen.dart';
-import 'package:flutter_application_1/widgets/app_submit_button.dart';
-import 'package:flutter_application_1/widgets/app_text_field.dart';
+import 'package:dompetiq/core/device_id.dart';
+import 'package:dompetiq/feat/auth/login_service.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/screens/device_limit_screen.dart';
+import 'package:dompetiq/screens/pin_verification_screen.dart';
+import 'package:dompetiq/widgets/app_submit_button.dart';
+import 'package:dompetiq/widgets/app_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

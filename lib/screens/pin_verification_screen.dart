@@ -3,12 +3,12 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/feat/auth/pin_service.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/feat/auth/login_service.dart';
-import 'package:flutter_application_1/screens/device_limit_screen.dart';
-import 'package:flutter_application_1/screens/forgot_password_screen.dart';
-import 'package:flutter_application_1/widgets/pin_input.dart';
+import 'package:dompetiq/feat/auth/pin_service.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/feat/auth/login_service.dart';
+import 'package:dompetiq/screens/device_limit_screen.dart';
+import 'package:dompetiq/screens/forgot_password_screen.dart';
+import 'package:dompetiq/widgets/pin_input.dart';
 
 class PinVerificationScreen extends StatefulWidget {
   final String challengeToken;

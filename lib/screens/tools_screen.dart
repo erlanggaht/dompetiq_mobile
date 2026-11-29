@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/screens/balance_transfer_screen.dart';
-import 'package:flutter_application_1/screens/budget_screen.dart';
-import 'package:flutter_application_1/screens/cards_screen.dart';
-import 'package:flutter_application_1/screens/profile_screen.dart';
-import 'package:flutter_application_1/screens/report_screen.dart';
-import 'package:flutter_application_1/screens/savings_screen.dart';
-import 'package:flutter_application_1/screens/settings_screen.dart';
-import 'package:flutter_application_1/screens/transactions_screen.dart';
-import 'package:flutter_application_1/widgets/app_section_header.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/widgets/solid_icon_badge.dart';
+import 'package:dompetiq/screens/balance_transfer_screen.dart';
+import 'package:dompetiq/screens/budget_screen.dart';
+import 'package:dompetiq/screens/cards_screen.dart';
+import 'package:dompetiq/screens/profile_screen.dart';
+import 'package:dompetiq/screens/report_screen.dart';
+import 'package:dompetiq/screens/savings_screen.dart';
+import 'package:dompetiq/screens/settings_screen.dart';
+import 'package:dompetiq/screens/transactions_screen.dart';
+import 'package:dompetiq/widgets/app_section_header.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/widgets/solid_icon_badge.dart';
 
 class ToolsScreen extends StatelessWidget {
   final VoidCallback? onOpenMenu;

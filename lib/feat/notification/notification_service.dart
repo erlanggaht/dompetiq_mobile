@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/network/dio_client.dart';
-import 'package:flutter_application_1/core/cache_manager.dart';
-import 'package:flutter_application_1/feat/user/user_service.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/network/dio_client.dart';
+import 'package:dompetiq/core/cache_manager.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
 
 class NotificationService {
   final Dio _dio = DioClient.instance;

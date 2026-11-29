@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/core/app_theme.dart';
 
 const _maxAmount = 2147483647;
 

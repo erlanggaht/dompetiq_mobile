@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/feat/notification/notification_service.dart';
-import 'package:flutter_application_1/screens/change_pin_screen.dart';
-import 'package:flutter_application_1/widgets/app_bottom_nav.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/feat/notification/notification_service.dart';
+import 'package:dompetiq/screens/change_pin_screen.dart';
+import 'package:dompetiq/widgets/app_bottom_nav.dart';
 
 class NotificationsScreen extends StatefulWidget {
   final VoidCallback? onOpenMenu;

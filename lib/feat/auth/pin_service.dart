@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import 'package:flutter_application_1/core/config.dart';
+import 'package:dompetiq/core/config.dart';
 
 import '../../core/network/dio_client.dart';
 import 'login_service.dart';

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/network/dio_client.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/network/dio_client.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 enum AppUpdateStatus { upToDate, optional, required }

@@ -1,25 +1,25 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/balance_visibility.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/network/dio_client.dart';
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/feat/budget/budget_service.dart';
-import 'package:flutter_application_1/feat/card/card_service.dart';
-import 'package:flutter_application_1/feat/savings/savings_service.dart';
-import 'package:flutter_application_1/feat/transaction/transaction_mapper.dart';
-import 'package:flutter_application_1/feat/transaction/transaction_service.dart';
-import 'package:flutter_application_1/feat/user/user_service.dart';
-import 'package:flutter_application_1/screens/add_transaction_screen.dart';
-import 'package:flutter_application_1/screens/balance_transfer_screen.dart';
-import 'package:flutter_application_1/screens/transaction_detail_screen.dart';
-import 'package:flutter_application_1/widgets/home_action_card.dart';
-import 'package:flutter_application_1/widgets/home_header.dart';
-import 'package:flutter_application_1/widgets/home_progress_section.dart';
-import 'package:flutter_application_1/widgets/home_transaction_section.dart';
-import 'package:flutter_application_1/widgets/savings_transfer_sheet.dart';
+import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/network/dio_client.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/feat/budget/budget_service.dart';
+import 'package:dompetiq/feat/card/card_service.dart';
+import 'package:dompetiq/feat/savings/savings_service.dart';
+import 'package:dompetiq/feat/transaction/transaction_mapper.dart';
+import 'package:dompetiq/feat/transaction/transaction_service.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
+import 'package:dompetiq/screens/add_transaction_screen.dart';
+import 'package:dompetiq/screens/balance_transfer_screen.dart';
+import 'package:dompetiq/screens/transaction_detail_screen.dart';
+import 'package:dompetiq/widgets/home_action_card.dart';
+import 'package:dompetiq/widgets/home_header.dart';
+import 'package:dompetiq/widgets/home_progress_section.dart';
+import 'package:dompetiq/widgets/home_transaction_section.dart';
+import 'package:dompetiq/widgets/savings_transfer_sheet.dart';
 
 const _wib = Duration(hours: 7);
 

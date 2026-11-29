@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
+import 'package:dompetiq/core/app_theme.dart';
 
 class ProfileAvatar extends StatefulWidget {
   final String? imageUrl;

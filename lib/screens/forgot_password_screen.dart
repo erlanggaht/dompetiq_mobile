@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/feat/auth/forgot_password_service.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/widgets/app_submit_button.dart';
-import 'package:flutter_application_1/widgets/app_text_field.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/feat/auth/forgot_password_service.dart';
+import 'package:dompetiq/screens/login_screen.dart';
+import 'package:dompetiq/widgets/app_submit_button.dart';
+import 'package:dompetiq/widgets/app_text_field.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   final String title;

@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/feat/app_version/app_version_service.dart';
-import 'package:flutter_application_1/feat/notification/notification_service.dart';
-import 'package:flutter_application_1/screens/app_update_screen.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/feat/app_version/app_version_service.dart';
+import 'package:dompetiq/feat/notification/notification_service.dart';
+import 'package:dompetiq/screens/app_update_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:flutter_application_1/screens/add_transaction_screen.dart';
-import 'package:flutter_application_1/screens/budget_screen.dart';
-import 'package:flutter_application_1/screens/home_screen.dart';
-import 'package:flutter_application_1/screens/notifications_screen.dart';
-import 'package:flutter_application_1/screens/profile_screen.dart';
-import 'package:flutter_application_1/screens/report_screen.dart';
-import 'package:flutter_application_1/screens/savings_screen.dart';
-import 'package:flutter_application_1/screens/transactions_screen.dart';
-import 'package:flutter_application_1/screens/tools_screen.dart';
-import 'package:flutter_application_1/screens/cards_screen.dart';
-import 'package:flutter_application_1/widgets/app_drawer.dart';
+import 'package:dompetiq/screens/add_transaction_screen.dart';
+import 'package:dompetiq/screens/budget_screen.dart';
+import 'package:dompetiq/screens/home_screen.dart';
+import 'package:dompetiq/screens/notifications_screen.dart';
+import 'package:dompetiq/screens/profile_screen.dart';
+import 'package:dompetiq/screens/report_screen.dart';
+import 'package:dompetiq/screens/savings_screen.dart';
+import 'package:dompetiq/screens/transactions_screen.dart';
+import 'package:dompetiq/screens/tools_screen.dart';
+import 'package:dompetiq/screens/cards_screen.dart';
+import 'package:dompetiq/widgets/app_drawer.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

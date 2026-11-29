@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/screens/login_screen.dart';
 
 import '../../core/network/dio_client.dart';
 

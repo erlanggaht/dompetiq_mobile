@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/feat/card/card_service.dart';
-import 'package:flutter_application_1/widgets/card_visual.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/feat/card/card_service.dart';
+import 'package:dompetiq/widgets/card_visual.dart';
 
 class CardDetailScreen extends StatefulWidget {
   final Map<String, dynamic> card;

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/cache_manager.dart';
-import 'package:flutter_application_1/core/device_id.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/feat/account_transfer/account_transfer_service.dart';
-import 'package:flutter_application_1/widgets/amount_field.dart';
-import 'package:flutter_application_1/widgets/app_bottom_nav.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/cache_manager.dart';
+import 'package:dompetiq/core/device_id.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/feat/account_transfer/account_transfer_service.dart';
+import 'package:dompetiq/widgets/amount_field.dart';
+import 'package:dompetiq/widgets/app_bottom_nav.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
 
 class BalanceTransferScreen extends StatefulWidget {
   final VoidCallback? onOpenMenu;

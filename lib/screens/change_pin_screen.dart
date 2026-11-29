@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
+import 'package:dompetiq/core/app_theme.dart';
 
-import 'package:flutter_application_1/feat/settings/security_service.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
-import 'package:flutter_application_1/widgets/pin_input.dart';
-import 'package:flutter_application_1/widgets/app_password_field.dart';
-import 'package:flutter_application_1/widgets/app_submit_button.dart';
+import 'package:dompetiq/feat/settings/security_service.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
+import 'package:dompetiq/widgets/pin_input.dart';
+import 'package:dompetiq/widgets/app_password_field.dart';
+import 'package:dompetiq/widgets/app_submit_button.dart';
 
 class ChangePinScreen extends StatefulWidget {
   const ChangePinScreen({super.key});

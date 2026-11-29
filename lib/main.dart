@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/core/balance_visibility.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/network/dio_client.dart';
-import 'package:flutter_application_1/core/theme_mode_store.dart';
-import 'package:flutter_application_1/feat/auth/login_service.dart';
-import 'package:flutter_application_1/screens/forgot_password_screen.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/screens/main_screen.dart';
-import 'package:flutter_application_1/screens/register_screen.dart';
-import 'package:flutter_application_1/widgets/biometric_gate.dart';
+import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/network/dio_client.dart';
+import 'package:dompetiq/core/theme_mode_store.dart';
+import 'package:dompetiq/feat/auth/login_service.dart';
+import 'package:dompetiq/screens/forgot_password_screen.dart';
+import 'package:dompetiq/screens/login_screen.dart';
+import 'package:dompetiq/screens/main_screen.dart';
+import 'package:dompetiq/screens/register_screen.dart';
+import 'package:dompetiq/widgets/biometric_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

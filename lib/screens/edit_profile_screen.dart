@@ -3,17 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/feat/transaction/transaction_service.dart'
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/feat/transaction/transaction_service.dart'
     show apiDate;
-import 'package:flutter_application_1/feat/user/user_service.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
-import 'package:flutter_application_1/widgets/profile_avatar.dart';
-import 'package:flutter_application_1/widgets/app_text_field.dart';
-import 'package:flutter_application_1/widgets/app_date_field.dart';
-import 'package:flutter_application_1/widgets/app_select_field.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
+import 'package:dompetiq/widgets/profile_avatar.dart';
+import 'package:dompetiq/widgets/app_text_field.dart';
+import 'package:dompetiq/widgets/app_date_field.dart';
+import 'package:dompetiq/widgets/app_select_field.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final Map<String, dynamic> profile;

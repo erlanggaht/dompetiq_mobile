@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/balance_visibility.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/core/category_style.dart';
-import 'package:flutter_application_1/widgets/confirm_delete_dialog.dart';
-import 'package:flutter_application_1/widgets/solid_icon_badge.dart';
+import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/core/category_style.dart';
+import 'package:dompetiq/widgets/confirm_delete_dialog.dart';
+import 'package:dompetiq/widgets/solid_icon_badge.dart';
 
 class RecentTransactionWidget extends StatelessWidget {
   const RecentTransactionWidget({

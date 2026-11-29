@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
+import 'package:dompetiq/core/app_theme.dart';
 
-import 'package:flutter_application_1/feat/settings/change_password_service.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
-import 'package:flutter_application_1/widgets/app_password_field.dart';
-import 'package:flutter_application_1/widgets/app_text_field.dart';
+import 'package:dompetiq/feat/settings/change_password_service.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
+import 'package:dompetiq/widgets/app_password_field.dart';
+import 'package:dompetiq/widgets/app_text_field.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});

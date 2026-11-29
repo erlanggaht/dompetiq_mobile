@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/feat/auth/register_service.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/widgets/app_password_field.dart';
-import 'package:flutter_application_1/widgets/app_text_field.dart';
+import 'package:dompetiq/feat/auth/register_service.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/screens/login_screen.dart';
+import 'package:dompetiq/widgets/app_password_field.dart';
+import 'package:dompetiq/widgets/app_text_field.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

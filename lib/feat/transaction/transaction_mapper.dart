@@ -1,4 +1,4 @@
-import 'package:flutter_application_1/core/format.dart';
+import 'package:dompetiq/core/format.dart';
 
 const _wib = Duration(hours: 7);
 

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/balance_visibility.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/widgets/app_top_bar.dart';
+import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/widgets/app_top_bar.dart';
 
 class HomeHeader extends StatelessWidget {
   final int balance;

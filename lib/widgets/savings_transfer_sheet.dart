@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/feat/savings/savings_service.dart';
-import 'package:flutter_application_1/widgets/amount_field.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/feat/savings/savings_service.dart';
+import 'package:dompetiq/widgets/amount_field.dart';
 
 /// Returns true when money was added successfully.
 Future<bool> showSavingsTransferSheet({

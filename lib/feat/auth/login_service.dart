@@ -1,10 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_application_1/core/biometric_lock.dart';
-import 'package:flutter_application_1/core/config.dart';
-import 'package:flutter_application_1/feat/user/user_service.dart';
-import 'package:flutter_application_1/core/cache_manager.dart';
-import 'package:flutter_application_1/feat/transaction/transaction_service.dart';
+import 'package:dompetiq/core/biometric_lock.dart';
+import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
+import 'package:dompetiq/core/cache_manager.dart';
+import 'package:dompetiq/feat/transaction/transaction_service.dart';
 
 import '../../../core/network/dio_client.dart';
 

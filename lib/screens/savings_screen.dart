@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:flutter_application_1/core/format.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/network/server_error.dart';
-import 'package:flutter_application_1/feat/savings/savings_service.dart';
-import 'package:flutter_application_1/widgets/amount_field.dart';
-import 'package:flutter_application_1/widgets/app_section_header.dart';
-import 'package:flutter_application_1/widgets/app_bottom_nav.dart';
-import 'package:flutter_application_1/widgets/savings_transfer_sheet.dart';
+import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/feat/savings/savings_service.dart';
+import 'package:dompetiq/widgets/amount_field.dart';
+import 'package:dompetiq/widgets/app_section_header.dart';
+import 'package:dompetiq/widgets/app_bottom_nav.dart';
+import 'package:dompetiq/widgets/savings_transfer_sheet.dart';
 
 class SavingsScreen extends StatefulWidget {
   final VoidCallback? onChanged;

@@ -3,19 +3,19 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:flutter_application_1/core/biometric_lock.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/core/network/dio_client.dart';
-import 'package:flutter_application_1/core/theme_mode_store.dart';
-import 'package:flutter_application_1/feat/app_version/app_version_service.dart';
-import 'package:flutter_application_1/feat/settings/delete_account_service.dart';
-import 'package:flutter_application_1/feat/settings/reset_data_service.dart';
-import 'package:flutter_application_1/feat/user/user_service.dart';
-import 'package:flutter_application_1/screens/app_update_screen.dart';
-import 'package:flutter_application_1/screens/change_password_screen.dart';
-import 'package:flutter_application_1/screens/change_pin_screen.dart';
-import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/widgets/app_page_header.dart';
+import 'package:dompetiq/core/biometric_lock.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/network/dio_client.dart';
+import 'package:dompetiq/core/theme_mode_store.dart';
+import 'package:dompetiq/feat/app_version/app_version_service.dart';
+import 'package:dompetiq/feat/settings/delete_account_service.dart';
+import 'package:dompetiq/feat/settings/reset_data_service.dart';
+import 'package:dompetiq/feat/user/user_service.dart';
+import 'package:dompetiq/screens/app_update_screen.dart';
+import 'package:dompetiq/screens/change_password_screen.dart';
+import 'package:dompetiq/screens/change_pin_screen.dart';
+import 'package:dompetiq/screens/login_screen.dart';
+import 'package:dompetiq/widgets/app_page_header.dart';
 
 class SettingsScreen extends StatefulWidget {
   final VoidCallback? onDataReset;

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/widgets/recent_transaction.dart';
-import 'package:flutter_application_1/core/app_theme.dart';
+import 'package:dompetiq/widgets/recent_transaction.dart';
+import 'package:dompetiq/core/app_theme.dart';
 
 class HomeTransactionSection extends StatelessWidget {
   final List<Map<String, dynamic>> transactions;

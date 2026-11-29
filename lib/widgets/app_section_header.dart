@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter_application_1/core/app_theme.dart';
-import 'package:flutter_application_1/widgets/app_top_bar.dart';
+import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/widgets/app_top_bar.dart';
 
 class AppSectionHeader extends StatelessWidget {
   final String title;
