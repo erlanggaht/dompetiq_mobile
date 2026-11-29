@@ -111,7 +111,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       return Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-           children: [
+          children: [
             Icon(
               PhosphorIconsRegular.bell,
               size: 44,

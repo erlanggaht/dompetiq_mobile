@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import 'package:flutter_application_1/screens/balance_transfer_screen.dart';
 import 'package:flutter_application_1/screens/budget_screen.dart';
 import 'package:flutter_application_1/screens/cards_screen.dart';
+import 'package:flutter_application_1/screens/profile_screen.dart';
 import 'package:flutter_application_1/screens/report_screen.dart';
 import 'package:flutter_application_1/screens/savings_screen.dart';
+import 'package:flutter_application_1/screens/settings_screen.dart';
 import 'package:flutter_application_1/screens/transactions_screen.dart';
 import 'package:flutter_application_1/widgets/app_section_header.dart';
 import 'package:flutter_application_1/core/app_theme.dart';
@@ -19,6 +22,8 @@ class ToolsScreen extends StatelessWidget {
   final VoidCallback? onOpenSavings;
   final VoidCallback? onOpenReport;
   final VoidCallback? onOpenCards;
+  final VoidCallback? onOpenBalanceTransfer;
+  final VoidCallback? onChanged;
 
   const ToolsScreen({
     super.key,
@@ -30,6 +35,8 @@ class ToolsScreen extends StatelessWidget {
     this.onOpenSavings,
     this.onOpenReport,
     this.onOpenCards,
+    this.onOpenBalanceTransfer,
+    this.onChanged,
   });
 
   @override
@@ -81,6 +88,20 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenSavings,
       ),
       _Tool(
+        'Balance Transfer',
+        PhosphorIconsRegular.arrowsLeftRight,
+        onOpenBalanceTransfer == null
+            ? BalanceTransferScreen(
+                onOpenMenu: onOpenMenu,
+                onOpenNotifications: onOpenNotifications,
+                hasUnreadNotifications: hasUnreadNotifications,
+                showBottomNav: true,
+                onChanged: onChanged,
+              )
+            : null,
+        onTap: onOpenBalanceTransfer,
+      ),
+      _Tool(
         'Monthly Report',
         PhosphorIconsRegular.chartLineUp,
         onOpenReport == null
@@ -92,6 +113,24 @@ class ToolsScreen extends StatelessWidget {
               )
             : null,
         onTap: onOpenReport,
+      ),
+      _Tool(
+        'Profile',
+        PhosphorIconsRegular.user,
+        null,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => ProfileScreen(onDataReset: () {})),
+        ),
+      ),
+      _Tool(
+        'Settings',
+        PhosphorIconsRegular.gear,
+        null,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+        ),
       ),
     ];
 

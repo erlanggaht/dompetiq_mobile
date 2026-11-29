@@ -8,7 +8,6 @@ import 'package:flutter_application_1/core/device_id.dart';
 import 'package:flutter_application_1/feat/auth/login_service.dart';
 import 'package:flutter_application_1/feat/user/user_service.dart';
 import 'package:flutter_application_1/screens/login_screen.dart';
-import 'package:flutter_application_1/screens/settings_screen.dart';
 import 'package:flutter_application_1/widgets/confirm_logout_dialog.dart';
 import 'package:flutter_application_1/widgets/profile_avatar.dart';
 
@@ -18,6 +17,8 @@ class AppDrawer extends StatefulWidget {
   final VoidCallback? onOpenNotifications;
   final VoidCallback? onOpenTools;
   final VoidCallback? onOpenCards;
+  final VoidCallback? onOpenProfile;
+  final VoidCallback? onOpenSavings;
   final bool hasUnreadNotifications;
 
   const AppDrawer({
@@ -27,6 +28,8 @@ class AppDrawer extends StatefulWidget {
     this.onOpenNotifications,
     this.onOpenTools,
     this.onOpenCards,
+    this.onOpenProfile,
+    this.onOpenSavings,
     this.hasUnreadNotifications = false,
   });
 
@@ -120,25 +123,19 @@ class _AppDrawerState extends State<AppDrawer> {
                 },
               ),
               _DrawerItem(
-                icon: PhosphorIconsRegular.squaresFour,
-                title: 'Other Feature',
+                icon: PhosphorIconsRegular.piggyBank,
+                title: 'Savings Goals',
                 onTap: () {
                   Navigator.pop(context);
-                  widget.onOpenTools?.call();
+                  widget.onOpenSavings?.call();
                 },
               ),
               _DrawerItem(
-                icon: PhosphorIconsRegular.gear,
-                title: 'Settings',
+                icon: PhosphorIconsRegular.user,
+                title: 'Profile & Settings',
                 onTap: () {
                   Navigator.pop(context);
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          SettingsScreen(onDataReset: widget.onDataReset),
-                    ),
-                  );
+                  widget.onOpenProfile?.call();
                 },
               ),
               const Spacer(),

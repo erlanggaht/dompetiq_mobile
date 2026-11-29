@@ -155,7 +155,9 @@ class _AmountFieldState extends State<AmountField> {
                   letterSpacing: -0.6,
                   height: 1.2,
                 ),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Theme.of(context).colorScheme.surface,
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,

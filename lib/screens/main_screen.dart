@@ -167,7 +167,10 @@ class _MainScreenState extends State<MainScreen> {
         onTransactionSaved: _reloadAll,
         onOpenTools: _openTools,
         onOpenBudget: () => setState(() => _index = 2),
-        onOpenCards: () => setState(() => _index = 7),
+        onOpenCards: () {
+          setState(() => _index = 7);
+          _cardsKey.currentState?.reload();
+        },
         onOpenSavings: () => setState(() => _index = 5),
         hasUnreadNotifications: _hasUnread,
         onServerError: (v) => _setServerError('home', v),
@@ -201,7 +204,11 @@ class _MainScreenState extends State<MainScreen> {
         onOpenBudget: () => setState(() => _index = 2),
         onOpenSavings: () => setState(() => _index = 5),
         onOpenReport: () => setState(() => _index = 6),
-        onOpenCards: () => setState(() => _index = 7),
+        onOpenCards: () {
+          setState(() => _index = 7);
+          _cardsKey.currentState?.reload();
+        },
+        onChanged: _reloadAll,
       ),
       SavingsScreen(
         key: _savingsKey,
@@ -245,7 +252,12 @@ class _MainScreenState extends State<MainScreen> {
           onOpenNotifications: _openNotifications,
           hasUnreadNotifications: _hasUnread,
           onOpenTools: _openTools,
-          onOpenCards: () => setState(() => _index = 7),
+          onOpenCards: () {
+            setState(() => _index = 7);
+            _cardsKey.currentState?.reload();
+          },
+          onOpenProfile: () => setState(() => _index = 3),
+          onOpenSavings: () => setState(() => _index = 5),
         ),
         body: Stack(
           children: [
@@ -388,11 +400,11 @@ class _MainScreenState extends State<MainScreen> {
               onTap: () => _onSlotTap(3),
             ),
             _NavSlot(
-              icon: _index == 3
-                  ? PhosphorIconsBold.user
-                  : PhosphorIconsRegular.user,
-              active: _index == 3,
-              onTap: () => _onSlotTap(4),
+              icon: _index == 4
+                  ? PhosphorIconsBold.squaresFour
+                  : PhosphorIconsRegular.squaresFour,
+              active: _index == 4,
+              onTap: () => setState(() => _index = 4),
             ),
           ],
         ),

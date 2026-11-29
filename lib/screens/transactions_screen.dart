@@ -275,7 +275,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
             ),
             Container(
               color: Theme.of(context).colorScheme.surface,
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
               child: Column(
                 children: [
                   Row(

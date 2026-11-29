@@ -118,7 +118,7 @@ class _DeviceLimitScreenState extends State<DeviceLimitScreen> {
           : SafeArea(
               child: Column(
                 children: [
-                    Padding(
+                  Padding(
                     padding: EdgeInsets.all(24),
                     child: Column(
                       children: [
@@ -140,10 +140,7 @@ class _DeviceLimitScreenState extends State<DeviceLimitScreen> {
                         Text(
                           'You are signed in on 5 devices. Remove one to continue.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: colors.ink,
-                          ),
+                          style: TextStyle(fontSize: 15, color: colors.ink),
                         ),
                       ],
                     ),
@@ -164,7 +161,10 @@ class _DeviceLimitScreenState extends State<DeviceLimitScreen> {
                             vertical: 12,
                           ),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).brightness == Brightness.dark ? colors.border : Colors.white,
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                ? colors.border
+                                : Colors.white,
                             borderRadius: BorderRadius.circular(14),
                             border: Border.all(color: colors.border),
                           ),

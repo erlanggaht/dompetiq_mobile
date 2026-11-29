@@ -85,7 +85,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                                 ? PhosphorIconsRegular.eye
                                 : PhosphorIconsRegular.eyeSlash,
                             size: 20,
-                             color: context.appColors.grey,
+                            color: context.appColors.grey,
                           ),
                           onPressed: () => setState(() => _obscure = !_obscure),
                         ),

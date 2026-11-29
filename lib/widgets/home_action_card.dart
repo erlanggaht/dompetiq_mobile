@@ -6,13 +6,13 @@ import 'package:flutter_application_1/core/app_theme.dart';
 class HomeActionCard extends StatelessWidget {
   final VoidCallback onIncome;
   final VoidCallback onSpending;
-  final VoidCallback onTools;
+  final VoidCallback onTransfer;
 
   const HomeActionCard({
     super.key,
     required this.onIncome,
     required this.onSpending,
-    required this.onTools,
+    required this.onTransfer,
   });
 
   @override
@@ -52,10 +52,10 @@ class HomeActionCard extends StatelessWidget {
             ),
             _divider(context),
             _ActionItem(
-              icon: PhosphorIconsFill.squaresFour,
-              label: 'Other',
+              icon: PhosphorIconsRegular.arrowsLeftRight,
+              label: 'Transfer',
               color: colors.accent,
-              onTap: onTools,
+              onTap: onTransfer,
             ),
           ],
         ),

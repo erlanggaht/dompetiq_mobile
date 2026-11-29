@@ -13,6 +13,7 @@ import 'package:flutter_application_1/feat/transaction/transaction_mapper.dart';
 import 'package:flutter_application_1/feat/transaction/transaction_service.dart';
 import 'package:flutter_application_1/feat/user/user_service.dart';
 import 'package:flutter_application_1/screens/add_transaction_screen.dart';
+import 'package:flutter_application_1/screens/balance_transfer_screen.dart';
 import 'package:flutter_application_1/screens/transaction_detail_screen.dart';
 import 'package:flutter_application_1/widgets/home_action_card.dart';
 import 'package:flutter_application_1/widgets/home_header.dart';
@@ -360,6 +361,10 @@ class HomeScreenState extends State<HomeScreen> {
                 balance: _balance,
                 income: _income,
                 spending: _spending,
+                savedInSavings: _savings.fold<int>(
+                  0,
+                  (sum, g) => sum + ((g['saved'] as num?)?.toInt() ?? 0),
+                ),
                 onOpenMenu: widget.onOpenMenu,
                 onOpenNotifications: widget.onOpenNotifications,
                 hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -372,7 +377,13 @@ class HomeScreenState extends State<HomeScreen> {
                     HomeActionCard(
                       onIncome: () => _openTransactionForm('Income'),
                       onSpending: () => _openTransactionForm('Spending'),
-                      onTools: widget.onOpenTools ?? () {},
+                      onTransfer: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              const BalanceTransferScreen(showBottomNav: true),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 28),
                     HomeProgressSection(

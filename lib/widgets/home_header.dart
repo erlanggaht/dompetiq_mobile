@@ -10,6 +10,7 @@ class HomeHeader extends StatelessWidget {
   final int balance;
   final int income;
   final int spending;
+  final int savedInSavings;
   final VoidCallback? onOpenMenu;
   final VoidCallback? onOpenNotifications;
   final bool hasUnreadNotifications;
@@ -19,6 +20,7 @@ class HomeHeader extends StatelessWidget {
     required this.balance,
     required this.income,
     required this.spending,
+    this.savedInSavings = 0,
     this.onOpenMenu,
     this.onOpenNotifications,
     this.hasUnreadNotifications = false,
@@ -73,6 +75,17 @@ class HomeHeader extends StatelessWidget {
                         letterSpacing: 0.2,
                       ),
                     ),
+                    if (savedInSavings > 0) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        'Saved in Savings: ${formatRupiah(savedInSavings)} (${formatRupiah(balance + savedInSavings)} total)',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.72),
+                          fontSize: 12,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 14),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
