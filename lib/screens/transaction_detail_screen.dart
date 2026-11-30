@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/balance_visibility.dart';
 import 'package:dompetiq/core/category_style.dart';
 import 'package:dompetiq/core/format.dart';
@@ -147,7 +148,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                 style: const TextStyle(color: Colors.red),
               ),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
             ],
           ),
         ),
@@ -194,7 +195,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         ),
         const SizedBox(width: 12),
         Text(
-          'Transaction Detail',
+          AppLocalizations.of(context)!.transactionDetail,
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -301,14 +302,14 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
       ),
       child: Column(
         children: [
-          _row('Category', _categoryTitle),
+          _row(AppLocalizations.of(context)!.transactionCategoryLabel, _categoryTitle),
           Divider(
             height: 1,
             color: context.appColors.border,
             indent: 18,
             endIndent: 18,
           ),
-          _row('Account', _account),
+          _row(AppLocalizations.of(context)!.transactionAccountLabel, _account),
           Divider(
             height: 1,
             color: context.appColors.border,
@@ -375,8 +376,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Delete',
+                    child: Text(
+                      AppLocalizations.of(context)!.commonDelete,
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                   ),
@@ -395,8 +396,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Edit',
+                    child: Text(
+                      AppLocalizations.of(context)!.commonEdit,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,

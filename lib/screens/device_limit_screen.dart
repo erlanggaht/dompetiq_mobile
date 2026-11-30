@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/config.dart';
 import 'package:dompetiq/screens/login_screen.dart';
 
@@ -105,12 +106,12 @@ class _DeviceLimitScreenState extends State<DeviceLimitScreen> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: _loadDevices,
-                    child: const Text('Retry'),
+                    child: Text(AppLocalizations.of(context)!.commonRetry),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
                     onPressed: () => _retryLogin(context),
-                    child: const Text('Back to Login'),
+                    child: Text(AppLocalizations.of(context)!.authLogin),
                   ),
                 ],
               ),
@@ -237,8 +238,8 @@ class _DeviceLimitScreenState extends State<DeviceLimitScreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text(
-                          'Try Login Again',
+                        child: Text(
+                          AppLocalizations.of(context)!.authLogin,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 16,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/core/category_style.dart';
 import 'package:dompetiq/core/format.dart';
@@ -49,7 +50,7 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            'Progress',
+            AppLocalizations.of(context)!.homeProgress,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -125,8 +126,8 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
     if (items.isEmpty) {
       return _placeholder(
         icon: PhosphorIconsRegular.chartPie,
-        title: 'No active budget',
-        message: 'Create a monthly budget to track your progress here.',
+        title: AppLocalizations.of(context)!.homeNoActiveBudget,
+        message: AppLocalizations.of(context)!.homeCreateMonthlyBudget,
       );
     }
 
@@ -143,8 +144,8 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
     if (cards.isEmpty) {
       return _placeholder(
         icon: PhosphorIconsRegular.creditCard,
-        title: 'No cards yet',
-        message: 'Add a card to see your account balance here.',
+        title: AppLocalizations.of(context)!.homeNoCardsYet,
+        message: AppLocalizations.of(context)!.homeAddCardToSeeBalance,
       );
     }
 
@@ -161,8 +162,8 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
     if (goals.isEmpty) {
       return _placeholder(
         icon: PhosphorIconsRegular.piggyBank,
-        title: 'No savings goal yet',
-        message: 'Create a savings goal to track your progress here.',
+        title: AppLocalizations.of(context)!.homeNoSavingsGoalYet,
+        message: AppLocalizations.of(context)!.homeCreateSavingsGoal,
       );
     }
 

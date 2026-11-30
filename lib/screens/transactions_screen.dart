@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/feat/transaction/transaction_mapper.dart';
 import 'package:dompetiq/feat/transaction/transaction_service.dart';
@@ -258,6 +259,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       bottomNavigationBar: widget.showBottomNav
@@ -268,7 +270,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             AppSectionHeader(
-              title: 'Transactions',
+              title: l10n.transactionTitle,
               onOpenMenu: widget.onOpenMenu,
               onOpenNotifications: widget.onOpenNotifications,
               hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -357,7 +359,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
         isDense: true,
         filled: true,
         fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        hintText: 'Search note or amount',
+        hintText: AppLocalizations.of(context)!.transactionSearch,
         hintStyle: TextStyle(fontSize: 13.5, color: colors.grey),
         prefixIcon: Icon(
           PhosphorIconsRegular.magnifyingGlass,
@@ -480,24 +482,24 @@ class TransactionsScreenState extends State<TransactionsScreen> {
                           });
                           changed();
                         },
-                        child: const Text('Reset'),
+                        child: Text(AppLocalizations.of(context)!.transactionReset),
                       ),
                     ],
                   ),
                 ),
-                _filterTile('Account', _accountName, () async {
+                _filterTile(AppLocalizations.of(context)!.transactionAccountLabel, _accountName, () async {
                   final picked = await _pickAccount();
                   if (picked == null) return;
                   setState(() => _rekeningUserId = picked == 0 ? null : picked);
                   changed();
                 }),
-                _filterTile('Category', _categoryName, () async {
+                _filterTile(AppLocalizations.of(context)!.transactionCategoryLabel, _categoryName, () async {
                   final picked = await _pickCategory();
                   if (picked == null) return;
                   setState(() => _categoryId = picked == 0 ? null : picked);
                   changed();
                 }),
-                _filterTile('Date', _rangeText, () async {
+                _filterTile(AppLocalizations.of(context)!.transactionDateLabel, _rangeText, () async {
                   final picked = await showDateRangePicker(
                     context: context,
                     firstDate: DateTime(2000),

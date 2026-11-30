@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:dompetiq/core/biometric_lock.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/biometric_lock.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 
 /// Locks the wrapped app while biometric unlock is enabled.
 class BiometricGate extends StatefulWidget {
@@ -134,7 +135,7 @@ class _LockOverlay extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Unlock with your biometrics or device PIN.',
+                  AppLocalizations.of(context)!.biometricUnlockHint,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
@@ -154,8 +155,8 @@ class _LockOverlay extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
-                    child: const Text(
-                      'Unlock',
+                    child: Text(
+                      AppLocalizations.of(context)!.biometricUnlock,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,

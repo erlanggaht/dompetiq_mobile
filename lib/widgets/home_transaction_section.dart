@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/widgets/recent_transaction.dart';
 import 'package:dompetiq/core/app_theme.dart';
 
@@ -23,7 +24,7 @@ class HomeTransactionSection extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            'Transaction',
+            AppLocalizations.of(context)!.homeTransaction,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,

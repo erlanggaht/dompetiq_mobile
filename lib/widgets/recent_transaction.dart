@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/category_style.dart';
@@ -25,7 +26,7 @@ class RecentTransactionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (_transactions.isEmpty) {
-      return const Padding(
+      return Padding(
         padding: EdgeInsets.symmetric(vertical: 32),
         child: Center(
           child: Column(
@@ -33,7 +34,7 @@ class RecentTransactionWidget extends StatelessWidget {
               Icon(PhosphorIconsRegular.receipt, size: 44, color: Colors.grey),
               SizedBox(height: 8),
               Text(
-                'No transactions yet',
+                AppLocalizations.of(context)!.recentNoTransactions,
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
             ],
@@ -224,13 +225,13 @@ class _DeleteBackground extends StatelessWidget {
       color: context.appColors.danger,
       alignment: Alignment.centerRight,
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(PhosphorIconsRegular.trash, color: Colors.white, size: 20),
           SizedBox(width: 6),
           Text(
-            'Delete',
+            AppLocalizations.of(context)!.recentDelete,
             style: TextStyle(
               color: Colors.white,
               fontSize: 13,

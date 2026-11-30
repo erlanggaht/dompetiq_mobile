@@ -4,6 +4,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:dompetiq/core/balance_visibility.dart';
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/core/format.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/widgets/app_top_bar.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -68,7 +69,7 @@ class HomeHeader extends StatelessWidget {
                     _BalanceRow(amount: balance, visible: visible),
                     const SizedBox(height: 10),
                     Text(
-                      'Available Balance',
+                      AppLocalizations.of(context)!.homeAvailableBalance,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.72),
                         fontSize: 13,
@@ -91,7 +92,7 @@ class HomeHeader extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         _SummaryItem(
-                          label: 'Income',
+                          label: AppLocalizations.of(context)!.homeIncome,
                           amount: visible ? formatRupiah(income) : '••••••',
                         ),
                         Container(
@@ -101,7 +102,7 @@ class HomeHeader extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.24),
                         ),
                         _SummaryItem(
-                          label: 'Spending',
+                          label: AppLocalizations.of(context)!.homeSpending,
                           amount: visible ? formatRupiah(spending) : '••••••',
                         ),
                       ],
@@ -128,7 +129,7 @@ class _BalanceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: 'Toggle balance visibility',
+      label: AppLocalizations.of(context)!.homeToggleBalance,
       child: GestureDetector(
         onTap: () => BalanceVisibility.toggle(),
         child: Row(
@@ -163,7 +164,7 @@ class _BalanceRow extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
-                tooltip: visible ? 'Hide balance' : 'Show balance',
+                tooltip: visible ? AppLocalizations.of(context)!.homeHideBalance : AppLocalizations.of(context)!.homeShowBalance,
               ),
             ),
           ],

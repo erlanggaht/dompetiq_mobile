@@ -3,6 +3,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/feat/app_version/app_version_service.dart';
 import 'package:dompetiq/feat/notification/notification_service.dart';
 import 'package:dompetiq/screens/app_update_screen.dart';
@@ -108,18 +109,18 @@ class _MainScreenState extends State<MainScreen> {
       final shouldUpdate = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Update available'),
+          title: Text(AppLocalizations.of(context)!.mainUpdateAvailable),
           content: Text(
             'A new version of DompetIQ (${info.latestVersion}) is available. You are currently using version ${info.currentVersion}.',
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Later'),
+              child: Text(AppLocalizations.of(context)!.mainLater),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Update'),
+              child: Text(AppLocalizations.of(context)!.mainUpdate),
             ),
           ],
         ),
@@ -340,8 +341,8 @@ class _MainScreenState extends State<MainScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text(
-                            'Try again',
+                        : Text(
+                            AppLocalizations.of(context)!.mainTryAgain,
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,

@@ -4,6 +4,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/config.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/device_id.dart';
 import 'package:dompetiq/feat/auth/login_service.dart';
 import 'package:dompetiq/feat/user/user_service.dart';
@@ -66,7 +67,7 @@ class _AppDrawerState extends State<AppDrawer> {
   }
 
   Future<void> _signOut() async {
-    if (!await confirmLogout(context, actionLabel: 'Sign out')) return;
+    if (!await confirmLogout(context, actionLabel: AppLocalizations.of(context)!.drawerSignOut)) return;
 
     setState(() => _isSigningOut = true);
     await AuthService().logout(deviceId: await DeviceId.get());
@@ -116,7 +117,7 @@ class _AppDrawerState extends State<AppDrawer> {
               const SizedBox(height: 10),
               _DrawerItem(
                 icon: PhosphorIconsRegular.creditCard,
-                title: 'Cards',
+                title: AppLocalizations.of(context)!.drawerCards,
                 onTap: () {
                   Navigator.pop(context);
                   widget.onOpenCards?.call();
@@ -124,7 +125,7 @@ class _AppDrawerState extends State<AppDrawer> {
               ),
               _DrawerItem(
                 icon: PhosphorIconsRegular.piggyBank,
-                title: 'Savings Goals',
+                title: AppLocalizations.of(context)!.drawerSavingsGoals,
                 onTap: () {
                   Navigator.pop(context);
                   widget.onOpenSavings?.call();
@@ -132,7 +133,7 @@ class _AppDrawerState extends State<AppDrawer> {
               ),
               _DrawerItem(
                 icon: PhosphorIconsRegular.user,
-                title: 'Profile & Settings',
+                title: AppLocalizations.of(context)!.drawerProfileSettings,
                 onTap: () {
                   Navigator.pop(context);
                   widget.onOpenProfile?.call();
@@ -156,8 +157,8 @@ class _AppDrawerState extends State<AppDrawer> {
                           height: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text(
-                          'Sign out',
+                      : Text(
+                          AppLocalizations.of(context)!.drawerSignOut,
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,

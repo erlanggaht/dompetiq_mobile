@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 
 import 'package:dompetiq/feat/settings/security_service.dart';
 import 'package:dompetiq/widgets/app_page_header.dart';
@@ -109,7 +110,7 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(title: 'Change PIN'),
+            AppPageHeader(title: AppLocalizations.of(context)!.settingsChangePin),
             Expanded(child: _buildContent()),
           ],
         ),
@@ -128,7 +129,7 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
           children: [
             Text(_loadError!, style: const TextStyle(color: Colors.red)),
             const SizedBox(height: 16),
-            OutlinedButton(onPressed: _loadStatus, child: const Text('Retry')),
+            OutlinedButton(onPressed: _loadStatus, child: Text(AppLocalizations.of(context)!.commonRetry)),
           ],
         ),
       );
@@ -151,7 +152,7 @@ class _ChangePinScreenState extends State<ChangePinScreen> {
             const SizedBox(height: 32),
             AppPasswordField(
               controller: _passwordController,
-              label: 'Account Password',
+              label: AppLocalizations.of(context)!.authPassword,
             ),
           ],
           const SizedBox(height: 34),

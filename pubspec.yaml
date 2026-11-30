@@ -8,6 +8,9 @@ environment:
 
 dependencies:
   dio: ^5.11.1
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
   flutter_secure_storage: ^9.2.2
   shared_preferences: ^2.5.3
   package_info_plus: ^8.3.0
@@ -28,3 +31,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true

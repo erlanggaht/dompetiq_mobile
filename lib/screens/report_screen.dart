@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/feat/report/report_service.dart';
@@ -136,7 +137,7 @@ class ReportScreenState extends State<ReportScreen> {
         child: Column(
           children: [
             AppSectionHeader(
-              title: 'Monthly Report',
+              title: AppLocalizations.of(context)!.reportTitle,
               onOpenMenu: widget.onOpenMenu,
               onOpenNotifications: widget.onOpenNotifications,
               hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -159,7 +160,7 @@ class ReportScreenState extends State<ReportScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
             ],
           ),
         ),

@@ -11,6 +11,7 @@ import 'package:dompetiq/screens/settings_screen.dart';
 import 'package:dompetiq/screens/transactions_screen.dart';
 import 'package:dompetiq/widgets/app_section_header.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/widgets/solid_icon_badge.dart';
 
 class ToolsScreen extends StatelessWidget {
@@ -43,7 +44,7 @@ class ToolsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [
       _Tool(
-        'Transactions',
+        AppLocalizations.of(context)!.toolsTransactions,
         PhosphorIconsRegular.receipt,
         onOpenTransactions == null
             ? TransactionsScreen(
@@ -56,13 +57,13 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenTransactions,
       ),
       _Tool(
-        'Cards',
+        AppLocalizations.of(context)!.toolsCards,
         PhosphorIconsRegular.creditCard,
         onOpenCards == null ? const CardsScreen(showBottomNav: true) : null,
         onTap: onOpenCards,
       ),
       _Tool(
-        'Budget',
+        AppLocalizations.of(context)!.toolsBudget,
         PhosphorIconsRegular.chartPieSlice,
         onOpenBudget == null
             ? BudgetScreen(
@@ -75,7 +76,7 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenBudget,
       ),
       _Tool(
-        'Savings Goals',
+        AppLocalizations.of(context)!.toolsSavings,
         PhosphorIconsRegular.piggyBank,
         onOpenSavings == null
             ? SavingsScreen(
@@ -88,7 +89,7 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenSavings,
       ),
       _Tool(
-        'Balance Transfer',
+        AppLocalizations.of(context)!.toolsBalanceTransfer,
         PhosphorIconsRegular.arrowsLeftRight,
         onOpenBalanceTransfer == null
             ? BalanceTransferScreen(
@@ -102,7 +103,7 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenBalanceTransfer,
       ),
       _Tool(
-        'Monthly Report',
+        AppLocalizations.of(context)!.toolsReport,
         PhosphorIconsRegular.chartLineUp,
         onOpenReport == null
             ? ReportScreen(
@@ -115,7 +116,7 @@ class ToolsScreen extends StatelessWidget {
         onTap: onOpenReport,
       ),
       _Tool(
-        'Profile',
+        AppLocalizations.of(context)!.toolsProfile,
         PhosphorIconsRegular.user,
         null,
         onTap: () => Navigator.push(
@@ -124,7 +125,7 @@ class ToolsScreen extends StatelessWidget {
         ),
       ),
       _Tool(
-        'Settings',
+        AppLocalizations.of(context)!.toolsSettings,
         PhosphorIconsRegular.gear,
         null,
         onTap: () => Navigator.push(
@@ -140,7 +141,7 @@ class ToolsScreen extends StatelessWidget {
         child: Column(
           children: [
             AppSectionHeader(
-              title: 'Other Feature',
+              title: AppLocalizations.of(context)!.toolsOtherFeature,
               onOpenMenu: onOpenMenu,
               onOpenNotifications: onOpenNotifications,
               hasUnreadNotifications: hasUnreadNotifications,

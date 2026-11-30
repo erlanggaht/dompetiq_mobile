@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
-import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/network/server_error.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/feat/budget/budget_model.dart';
 import 'package:dompetiq/feat/budget/budget_service.dart';
 import 'package:dompetiq/feat/transaction/transaction_service.dart';
@@ -124,7 +125,7 @@ class BudgetScreenState extends State<BudgetScreen> {
             child: Column(
               children: [
                 AppSectionHeader(
-                  title: 'Budget',
+                  title: AppLocalizations.of(context)!.budgetTitle,
                   onOpenMenu: widget.onOpenMenu,
                   onOpenNotifications: widget.onOpenNotifications,
                   hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -142,7 +143,7 @@ class BudgetScreenState extends State<BudgetScreen> {
                 child: FilledButton.icon(
                   onPressed: () => _openEditor(null),
                   icon: const Icon(PhosphorIconsRegular.plus, size: 16),
-                  label: const Text('Add budget'),
+                  label: Text(AppLocalizations.of(context)!.budgetAdd),
                   style: FilledButton.styleFrom(
                     backgroundColor: colors.accent,
                     foregroundColor: Colors.white,
@@ -176,7 +177,10 @@ class BudgetScreenState extends State<BudgetScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(
+                onPressed: _load,
+                child: Text(AppLocalizations.of(context)!.commonRetry),
+              ),
             ],
           ),
         ),
@@ -223,12 +227,12 @@ class BudgetScreenState extends State<BudgetScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          'No budget yet',
+          AppLocalizations.of(context)!.budgetNoBudget,
           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 6),
         Text(
-          'Add an allocation for a spending category',
+          AppLocalizations.of(context)!.budgetEmptyMessage,
           style: TextStyle(fontSize: 13, color: context.appColors.grey),
         ),
       ],
@@ -337,8 +341,9 @@ class BudgetScreenState extends State<BudgetScreen> {
                         const SizedBox(height: 18),
                         DropdownButtonFormField<int>(
                           initialValue: categoryUserId,
-                          decoration: const InputDecoration(
-                            labelText: 'Category',
+                          decoration: InputDecoration(
+                            labelText: AppLocalizations.of(context)!
+                                .budgetCategory,
                             border: OutlineInputBorder(),
                           ),
                           items: [
@@ -356,7 +361,7 @@ class BudgetScreenState extends State<BudgetScreen> {
                         const SizedBox(height: 14),
                         AmountField(
                           controller: amount,
-                          label: 'Allocation',
+                          label: AppLocalizations.of(context)!.budgetAllocation,
                           useInternalKeypad: false,
                           onTap: () => setSheet(() => showKeypad = true),
                           onChanged: () => setSheet(() {}),
@@ -426,7 +431,9 @@ class BudgetScreenState extends State<BudgetScreen> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Text('Save'),
+                                : Text(
+                                    AppLocalizations.of(context)!.commonSave,
+                                  ),
                           ),
                         ),
                       ],
@@ -462,19 +469,19 @@ class BudgetScreenState extends State<BudgetScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete budget?'),
+        title: Text(AppLocalizations.of(context)!.budgetDelete),
         content: Text('Remove the ${item.categoryName} allocation?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: context.appColors.danger,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context)!.commonDelete),
           ),
         ],
       ),
@@ -509,8 +516,16 @@ class _PeriodToggle extends StatelessWidget {
       ),
       child: Row(
         children: [
-          _segment(context, 'Monthly', 'monthly'),
-          _segment(context, 'Weekly', 'weekly'),
+          _segment(
+            context,
+            AppLocalizations.of(context)!.budgetMonthly,
+            'monthly',
+          ),
+          _segment(
+            context,
+            AppLocalizations.of(context)!.budgetWeekly,
+            'weekly',
+          ),
         ],
       ),
     );
@@ -598,7 +613,9 @@ class _SummaryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                remaining < 0 ? 'Over budget' : 'Remaining',
+                remaining < 0
+                    ? AppLocalizations.of(context)!.budgetOverBudget
+                    : AppLocalizations.of(context)!.budgetRemaining,
                 style: const TextStyle(color: Colors.white70, fontSize: 13),
               ),
               const SizedBox(height: 4),

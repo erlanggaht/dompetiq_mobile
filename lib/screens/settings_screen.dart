@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:dompetiq/core/biometric_lock.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
+import 'package:dompetiq/core/locale_store.dart';
 import 'package:dompetiq/core/network/dio_client.dart';
 import 'package:dompetiq/core/theme_mode_store.dart';
 import 'package:dompetiq/feat/app_version/app_version_service.dart';
@@ -318,15 +320,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(title: 'Settings'),
+            AppPageHeader(title: AppLocalizations.of(context)!.settingsTitle),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(24, 18, 24, 40),
                 children: [
-                  const _SettingsSectionTitle('Security'),
+                  _SettingsSectionTitle(AppLocalizations.of(context)!.settingsSecurity),
                   _SettingsSwitchTile(
                     icon: PhosphorIconsRegular.fingerprint,
-                    title: 'Biometric lock',
+                    title: AppLocalizations.of(context)!.settingsBiometric,
                     subtitle: _biometricAvailable
                         ? 'Unlock with fingerprint, face, or device PIN'
                         : 'Not available on this device',
@@ -337,7 +339,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _SettingsTile(
                     icon: PhosphorIconsRegular.lock,
-                    title: 'Change Password',
+                    title: AppLocalizations.of(context)!.settingsChangePassword,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -347,7 +349,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   _SettingsTile(
                     icon: PhosphorIconsRegular.password,
-                    title: 'Change PIN',
+                    title: AppLocalizations.of(context)!.settingsChangePin,
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -355,26 +357,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ),
                   ),
-                  const _SettingsSectionTitle('Appearance'),
+                  _SettingsSectionTitle(AppLocalizations.of(context)!.settingsAppearance),
                   _ThemeModeSelector(store: themeStore),
+                  _LanguageSelector(store: LocaleStore.active),
 
-                  const _SettingsSectionTitle('Data & Privacy'),
+                   const _SettingsSectionTitle('Data & Privacy'),
                   _SettingsTile(
                     icon: PhosphorIconsRegular.trash,
-                    title: 'Reset Data',
+                    title: AppLocalizations.of(context)!.settingsResetData,
                     danger: true,
                     onTap: () => _resetData(context),
                   ),
                   _SettingsTile(
                     icon: PhosphorIconsRegular.userCircleMinus,
-                    title: 'Delete Account',
+                    title: AppLocalizations.of(context)!.settingsDeleteAccount,
                     danger: true,
                     onTap: () => _deleteAccount(context),
                   ),
-                  const _SettingsSectionTitle('About'),
+                  _SettingsSectionTitle(AppLocalizations.of(context)!.settingsAbout),
                   _SettingsTile(
                     icon: PhosphorIconsRegular.arrowClockwise,
-                    title: 'Check for updates',
+                    title: AppLocalizations.of(context)!.settingsCheckUpdates,
                     subtitle: _currentVersion.isEmpty
                         ? null
                         : 'Current version $_currentVersion',
@@ -466,6 +469,51 @@ class _ThemeModeSelector extends StatelessWidget {
     ThemeMode.system => 'System',
     ThemeMode.light => 'Light',
     ThemeMode.dark => 'Dark',
+  };
+}
+
+class _LanguageSelector extends StatelessWidget {
+  final LocaleStore? store;
+
+  const _LanguageSelector({required this.store});
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = store?.locale ?? const Locale('id');
+    return _SettingsTile(
+      icon: PhosphorIconsRegular.globe,
+      title: 'Language',
+      subtitle: _langLabel(locale),
+      onTap: store == null
+          ? null
+          : () async {
+              final selected = await showDialog<Locale>(
+                context: context,
+                builder: (context) => SimpleDialog(
+                  title: const Text('Language'),
+                  children: [
+                    for (final option in const [Locale('id'), Locale('en')])
+                      ListTile(
+                        title: Text(_langLabel(option)),
+                        trailing: option.languageCode == locale.languageCode
+                            ? Icon(
+                                PhosphorIconsRegular.check,
+                                color: context.appColors.accent,
+                              )
+                            : null,
+                        onTap: () => Navigator.pop(context, option),
+                      ),
+                  ],
+                ),
+              );
+              if (selected != null) await store!.setLocale(selected);
+            },
+    );
+  }
+
+  String _langLabel(Locale locale) => switch (locale.languageCode) {
+    'en' => 'English',
+    _ => 'Bahasa Indonesia',
   };
 }
 

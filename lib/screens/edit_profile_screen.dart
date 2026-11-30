@@ -4,6 +4,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/config.dart';
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/feat/transaction/transaction_service.dart'
@@ -126,7 +127,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(title: 'Edit Profile'),
+            AppPageHeader(title: AppLocalizations.of(context)!.editProfileTitle),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 14, 24, 36),
@@ -194,9 +195,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       Divider(color: colors.border, height: 1),
                       const SizedBox(height: 22),
                       _field(
-                        'Full name',
+                        AppLocalizations.of(context)!.editProfileFullName,
                         _fullName,
-                        validator: (value) => _required(value, 'Full name'),
+                        validator: (value) => _required(value, AppLocalizations.of(context)!.editProfileFullName),
                       ),
                       const SizedBox(height: 14),
                       Row(
@@ -205,7 +206,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           const SizedBox(width: 14),
                           Expanded(
                             child: AppDateField(
-                              label: 'Birth date',
+                              label: AppLocalizations.of(context)!.editProfileBirthDate,
                               valueLabel: _age.text.isEmpty ? null : _age.text,
                               onTap: _pickBirthDate,
                             ),
@@ -214,7 +215,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       ),
                       const SizedBox(height: 14),
                       _field(
-                        'Email',
+                        AppLocalizations.of(context)!.editProfileEmail,
                         _email,
                         keyboard: TextInputType.emailAddress,
                         readOnly: true,
@@ -222,7 +223,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       ),
                       const SizedBox(height: 14),
                       _field(
-                        'Username',
+                        AppLocalizations.of(context)!.editProfileUsername,
                         _username,
                         readOnly: true,
                         validator: _usernameValidator,
@@ -247,8 +248,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text(
-                                  'Save',
+                              : Text(
+                                  AppLocalizations.of(context)!.editProfileSave,
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
@@ -292,11 +293,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   Widget _genderField() {
     return AppSelectField<String>(
-      label: 'Gender',
+      label: AppLocalizations.of(context)!.editProfileGender,
       value: _gender,
       valueLabel: switch (_gender) {
-        'male' => 'Male',
-        'female' => 'Female',
+        'male' => AppLocalizations.of(context)!.editProfileMale,
+        'female' => AppLocalizations.of(context)!.editProfileFemale,
         _ => 'Unknown',
       },
       onTap: () async {
@@ -305,9 +306,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           builder: (context) => ListView(
             shrinkWrap: true,
             children: [
-              for (final item in const [
-                ('male', 'Male'),
-                ('female', 'Female'),
+              for (final item in [
+                ('male', AppLocalizations.of(context)!.editProfileMale),
+                ('female', AppLocalizations.of(context)!.editProfileFemale),
                 ('unknown', 'Unknown'),
               ])
                 ListTile(
@@ -329,7 +330,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   String? _usernameValidator(String? value) {
-    final error = _required(value, 'Username');
+    final error = _required(value, AppLocalizations.of(context)!.editProfileUsername);
     if (error != null) return error;
     if (!RegExp(r'^[a-zA-Z0-9._-]+$').hasMatch(value!.trim())) {
       return 'Username contains invalid characters';
@@ -338,10 +339,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   }
 
   String? _emailValidator(String? value) {
-    final error = _required(value, 'Email');
+    final error = _required(value, AppLocalizations.of(context)!.editProfileEmail);
     if (error != null) return error;
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value!.trim())) {
-      return 'Enter a valid email address';
+      return AppLocalizations.of(context)!.editProfileEnterValidEmail;
     }
     return null;
   }

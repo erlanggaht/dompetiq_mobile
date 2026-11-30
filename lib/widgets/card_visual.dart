@@ -3,6 +3,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/balance_visibility.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/app_theme.dart';
 
 class CardVisual extends StatelessWidget {
@@ -70,7 +71,7 @@ class CardVisual extends StatelessWidget {
           ),
           if (!isActive)
             Text(
-              'Inactive',
+              AppLocalizations.of(context)!.cardVisualInactive,
               style: TextStyle(color: appColors.grey, fontSize: 11),
             ),
         ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:dompetiq/core/balance_visibility.dart';
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/core/config.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/network/dio_client.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/feat/budget/budget_service.dart';
@@ -217,7 +218,7 @@ class HomeScreenState extends State<HomeScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-          title: Text(item['title'] as String? ?? 'Transfer ke Saving Goal'),
+      title: Text(item['title'] as String? ?? AppLocalizations.of(context)!.homeTransferToSavings),
           content: Text(
             'Saving Goal: ${item['categoryLabel']}\n'
             'Nominal: ${item['amount']}\n'
@@ -227,7 +228,7 @@ class HomeScreenState extends State<HomeScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Tutup'),
+               child: Text(AppLocalizations.of(context)!.homeClose),
             ),
           ],
         ),

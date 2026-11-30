@@ -3,6 +3,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/config.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/device_id.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/core/format.dart';
@@ -120,7 +121,7 @@ class ProfileScreenState extends State<ProfileScreen> {
             : _error != null && !_hasData
             ? Column(
                 children: [
-                  const AppPageHeader(title: 'Profile', showBack: false),
+                  AppPageHeader(title: AppLocalizations.of(context)!.profileTitle, showBack: false),
                   Expanded(
                     child: Center(
                       child: Padding(
@@ -132,7 +133,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                             const SizedBox(height: 16),
                             OutlinedButton(
                               onPressed: _load,
-                              child: const Text('Retry'),
+                              child: Text(AppLocalizations.of(context)!.commonRetry),
                             ),
                           ],
                         ),
@@ -145,7 +146,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.fromLTRB(36, 0, 36, 120),
                 child: Column(
                   children: [
-                    const AppPageHeader(title: 'Profile', showBack: false),
+                    AppPageHeader(title: AppLocalizations.of(context)!.profileTitle, showBack: false),
                     const SizedBox(height: 28),
                     ProfileAvatar(
                       imageUrl: _avatar,
@@ -192,7 +193,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                     Divider(color: colors.border, height: 1),
                     _ProfileMenuTile(
                       icon: PhosphorIconsRegular.gear,
-                      title: 'Settings',
+                      title: AppLocalizations.of(context)!.settingsTitle,
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -204,7 +205,7 @@ class ProfileScreenState extends State<ProfileScreen> {
                     Divider(color: colors.border, height: 1),
                     _ProfileMenuTile(
                       icon: PhosphorIconsRegular.signOut,
-                      title: 'Log out',
+                      title: AppLocalizations.of(context)!.profileLogout,
                       danger: true,
                       onTap: _isSigningOut ? null : _logout,
                       trailing: _isSigningOut

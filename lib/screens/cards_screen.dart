@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/feat/card/card_service.dart';
 import 'package:dompetiq/feat/transaction/transaction_service.dart';
 import 'package:dompetiq/screens/card_detail_screen.dart';
@@ -131,7 +132,7 @@ class CardsScreenState extends State<CardsScreen> {
                     },
                   ),
                 if (choices.isEmpty)
-                  const ListTile(title: Text('No available cards')),
+                  ListTile(title: Text(AppLocalizations.of(context)!.cardsNoCards)),
               ],
             ),
           );
@@ -166,7 +167,7 @@ class CardsScreenState extends State<CardsScreen> {
             child: Column(
               children: [
                 AppSectionHeader(
-                  title: 'Cards',
+                  title: AppLocalizations.of(context)!.cardsTitle,
                   onOpenMenu: widget.onOpenMenu,
                   onOpenNotifications: widget.onOpenNotifications,
                   hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -185,14 +186,14 @@ class CardsScreenState extends State<CardsScreen> {
                                 const SizedBox(height: 16),
                                 OutlinedButton(
                                   onPressed: _load,
-                                  child: const Text('Retry'),
+                                  child: Text(AppLocalizations.of(context)!.commonRetry),
                                 ),
                               ],
                             ),
                           ),
                         )
                       : _cards.isEmpty
-                      ? const Center(child: Text('No cards yet'))
+                      ? Center(child: Text(AppLocalizations.of(context)!.cardsNoCards))
                       : RefreshIndicator(
                           onRefresh: _load,
                           child: ListView.builder(
@@ -311,7 +312,7 @@ class CardsScreenState extends State<CardsScreen> {
                 child: FilledButton.icon(
                   onPressed: _addingCard ? null : _addCard,
                   icon: const Icon(Icons.add, size: 16),
-                  label: Text(_addingCard ? 'Adding...' : 'Add card'),
+                  label: Text(_addingCard ? AppLocalizations.of(context)!.commonLoading : AppLocalizations.of(context)!.cardsAddCard),
                   style: FilledButton.styleFrom(
                     backgroundColor: colors.accent,
                     foregroundColor: Theme.of(context).colorScheme.onPrimary,

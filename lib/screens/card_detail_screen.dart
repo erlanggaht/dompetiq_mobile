@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/feat/card/card_service.dart';
 import 'package:dompetiq/widgets/card_visual.dart';
 
@@ -29,16 +30,16 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Close card?'),
+        title: Text(AppLocalizations.of(context)!.cardDetailCloseCardQuestion),
         content: const Text('This action cannot be undone.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.cardDetailCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Close card'),
+            child: Text(AppLocalizations.of(context)!.cardDetailCloseCard),
           ),
         ],
       ),
@@ -153,7 +154,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
               ListTile(
                 enabled: !_busy,
                 leading: const Icon(Icons.delete_outline, color: Colors.red),
-                title: const Text('Close card'),
+                title: Text(AppLocalizations.of(context)!.cardDetailCloseCard),
                 onTap: () {
                   Navigator.pop(context);
                   _closeCard();
@@ -200,7 +201,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
               children: [
                 _Action(
                   icon: Icons.visibility_outlined,
-                  label: 'Show details',
+                  label: AppLocalizations.of(context)!.cardDetailShowDetails,
                   onTap: () => showModalBottomSheet<void>(
                     context: context,
                     builder: (_) => SafeArea(
@@ -229,11 +230,11 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                               ),
                             ),
                             const SizedBox(height: 18),
-                            _DetailRow('Balance', 'Rp $saldo'),
-                            _DetailRow('Card number', '•••• $last4'),
+                            _DetailRow(AppLocalizations.of(context)!.cardDetailBalance, 'Rp $saldo'),
+                            _DetailRow(AppLocalizations.of(context)!.cardDetailCardNumber, '•••• $last4'),
                             _DetailRow(
-                              'Status',
-                              active ? 'Active' : 'Inactive',
+                              AppLocalizations.of(context)!.cardDetailStatus,
+                              active ? AppLocalizations.of(context)!.cardDetailActive : AppLocalizations.of(context)!.cardDetailInactive,
                             ),
                           ],
                         ),
@@ -243,14 +244,14 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                 ),
                 _Action(
                   icon: active ? Icons.block : Icons.check_circle_outline,
-                  label: active ? 'Disable' : 'Enable',
+                  label: active ? AppLocalizations.of(context)!.cardDetailDisable : AppLocalizations.of(context)!.cardDetailEnable,
                   onTap: widget.card['name'] == 'Uang Tunai'
                       ? null
                       : () => _setActive(!active),
                 ),
                 _Action(
                   icon: Icons.settings_outlined,
-                  label: 'Settings',
+                  label: AppLocalizations.of(context)!.cardDetailSettings,
                   onTap: _settings,
                 ),
               ],
@@ -272,7 +273,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
               child: Column(
                 children: [
                   Text(
-                    'Recent activity',
+                    AppLocalizations.of(context)!.cardDetailRecentActivity,
                     style: TextStyle(
                       color: colors.ink,
                       fontSize: 16,
@@ -281,7 +282,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
                   ),
                   SizedBox(height: 28),
                   Text(
-                    'No recent activity',
+                    AppLocalizations.of(context)!.cardDetailNoRecentActivity,
                     style: TextStyle(color: colors.grey),
                   ),
                 ],

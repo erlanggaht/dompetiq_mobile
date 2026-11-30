@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:dompetiq/core/device_id.dart';
 import 'package:dompetiq/feat/auth/login_service.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/screens/device_limit_screen.dart';
 import 'package:dompetiq/screens/pin_verification_screen.dart';
 import 'package:dompetiq/widgets/app_submit_button.dart';
@@ -34,11 +35,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _handleLogin() async {
+    final l10n = AppLocalizations.of(context)!;
     final username = _usernameController.text.trim();
     final password = _passwordController.text;
 
     if (username.isEmpty || password.isEmpty) {
-      _showSnack('Username and password are required');
+      _showSnack(l10n.authAllFieldsRequired);
       return;
     }
 
@@ -52,7 +54,9 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       final data = response['data'];
-      if (data == null) throw Exception('Login gagal');
+      if (data == null) {
+        throw Exception(l10n.commonError);
+      }
 
       if (!mounted) return;
 
@@ -88,6 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: Center(
@@ -97,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Welcome',
+                l10n.authWelcome,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 26,
@@ -106,25 +111,25 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                'Sign In to continue',
+                l10n.authSignInToContinue,
                 style: TextStyle(fontSize: 18, color: colors.ink),
               ),
               const SizedBox(height: 26),
               AppTextField(
                 controller: _usernameController,
-                label: 'Username',
+                label: l10n.authUsername,
                 prefixIcon: Icons.person_outline,
               ),
               const SizedBox(height: 16),
               AppTextField(
                 controller: _passwordController,
-                label: 'Password',
+                label: l10n.authPassword,
                 prefixIcon: Icons.lock_outline,
                 obscureText: true,
               ),
               const SizedBox(height: 26),
               AppSubmitButton(
-                label: 'Login',
+                label: l10n.authLogin,
                 loading: _isLoading,
                 onPressed: _handleLogin,
               ),
@@ -133,7 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onTap: () =>
                     Navigator.pushNamed(context, '/auth/forgot-password'),
                 child: Text(
-                  'Forgot Password?',
+                  l10n.authForgotPassword,
                   style: TextStyle(
                     fontSize: 14,
                     color: colors.accent,
@@ -145,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
               GestureDetector(
                 onTap: () => Navigator.pushNamed(context, '/auth/register'),
                 child: Text(
-                  "Don't have an account? Sign Up",
+                  l10n.authDontHaveAccount,
                   style: TextStyle(
                     fontSize: 14,
                     color: colors.accent,

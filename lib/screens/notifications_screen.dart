@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/feat/notification/notification_service.dart';
 import 'package:dompetiq/screens/change_pin_screen.dart';
@@ -101,7 +102,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.notificationsRetry)),
             ],
           ),
         ),
@@ -119,7 +120,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             ),
             SizedBox(height: 12),
             Text(
-              'No notifications',
+              AppLocalizations.of(context)!.notificationsNoNotifications,
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
           ],
@@ -144,11 +145,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final unread = item['readAt'] == null;
     final type = item['type'] as String? ?? '';
     final title = type == 'PIN_SETUP_REQUIRED'
-        ? 'Set up your security PIN'
-        : 'PIN was reset';
+        ? AppLocalizations.of(context)!.notificationsPinSetup
+        : AppLocalizations.of(context)!.notificationsPinReset;
     final subtitle = type == 'PIN_SETUP_REQUIRED'
-        ? 'Protect your account with a PIN.'
-        : 'Your security PIN has been changed.';
+        ? AppLocalizations.of(context)!.notificationsProtectPin
+        : AppLocalizations.of(context)!.notificationsPinChanged;
     final createdAt = DateTime.tryParse(item['createdAt'] as String? ?? '');
 
     return InkWell(

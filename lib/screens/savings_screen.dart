@@ -3,6 +3,7 @@ import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/network/server_error.dart';
 import 'package:dompetiq/feat/savings/savings_service.dart';
 import 'package:dompetiq/widgets/amount_field.dart';
@@ -110,7 +111,7 @@ class SavingsScreenState extends State<SavingsScreen> {
             child: Column(
               children: [
                 AppSectionHeader(
-                  title: 'Savings Goals',
+                  title: AppLocalizations.of(context)!.savingsTitle,
                   onOpenMenu: widget.onOpenMenu,
                   onOpenNotifications: widget.onOpenNotifications,
                   hasUnreadNotifications: widget.hasUnreadNotifications,
@@ -128,7 +129,7 @@ class SavingsScreenState extends State<SavingsScreen> {
                 child: FilledButton.icon(
                   onPressed: () => _openEditor(null),
                   icon: const Icon(PhosphorIconsRegular.plus, size: 16),
-                  label: const Text('Add goal'),
+                  label: Text(AppLocalizations.of(context)!.savingsAddGoal),
                   style: FilledButton.styleFrom(
                     backgroundColor: colors.accent,
                     foregroundColor: Theme.of(context).colorScheme.onPrimary,
@@ -162,7 +163,7 @@ class SavingsScreenState extends State<SavingsScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
             ],
           ),
         ),
@@ -180,12 +181,12 @@ class SavingsScreenState extends State<SavingsScreen> {
             ),
             SizedBox(height: 12),
             Text(
-              'No savings goal yet',
+              AppLocalizations.of(context)!.savingsNoGoal,
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
             SizedBox(height: 6),
             Text(
-              'Tap + to create a target',
+              AppLocalizations.of(context)!.savingsCreateTarget,
               style: TextStyle(fontSize: 13, color: context.appColors.grey),
             ),
           ],
@@ -348,7 +349,7 @@ class SavingsScreenState extends State<SavingsScreen> {
             PhosphorIconsRegular.plusCircle,
             color: context.appColors.accent,
           ),
-          title: const Text('Add money'),
+          title: Text(AppLocalizations.of(context)!.savingsAddMoney),
           onTap: () {
             Navigator.pop(context);
             _openTransfer(goal);
@@ -357,7 +358,7 @@ class SavingsScreenState extends State<SavingsScreen> {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(PhosphorIconsRegular.clockCounterClockwise),
-          title: const Text('History'),
+          title: Text(AppLocalizations.of(context)!.savingsHistory),
           onTap: () {
             Navigator.pop(context);
             _openHistory(goal);
@@ -366,7 +367,7 @@ class SavingsScreenState extends State<SavingsScreen> {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(PhosphorIconsRegular.pencilSimple),
-          title: const Text('Edit goal'),
+          title: Text(AppLocalizations.of(context)!.savingsEditGoal),
           onTap: () {
             Navigator.pop(context);
             _openEditor(goal);
@@ -423,7 +424,7 @@ class SavingsScreenState extends State<SavingsScreen> {
         const SizedBox(height: 14),
         AmountField(
           controller: targetController,
-          label: 'Target',
+          label: AppLocalizations.of(context)!.savingsTarget,
           useInternalKeypad: false,
           autofocus: true,
           onTap: () => setSheet(() => showKeypad = true),
@@ -495,7 +496,7 @@ class SavingsScreenState extends State<SavingsScreen> {
             style: FilledButton.styleFrom(
               backgroundColor: context.appColors.accent,
             ),
-            child: Text(saving ? 'Saving...' : 'Save'),
+            child: Text(saving ? AppLocalizations.of(context)!.commonLoading : AppLocalizations.of(context)!.commonSave),
           ),
         ),
       ],
@@ -640,19 +641,19 @@ class SavingsScreenState extends State<SavingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete goal?'),
+        title: Text(AppLocalizations.of(context)!.savingsDeleteGoal),
         content: Text('Remove the "${goal['name']}" goal.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(AppLocalizations.of(context)!.commonCancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: context.appColors.danger,
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(AppLocalizations.of(context)!.commonDelete),
           ),
         ],
       ),

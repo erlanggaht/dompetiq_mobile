@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 
 import 'package:dompetiq/feat/settings/change_password_service.dart';
 import 'package:dompetiq/widgets/app_page_header.dart';
@@ -58,7 +59,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(title: 'Change Password'),
+            AppPageHeader(title: AppLocalizations.of(context)!.settingsChangePassword),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 18, 24, 40),

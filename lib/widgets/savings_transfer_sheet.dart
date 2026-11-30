@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/feat/savings/savings_service.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/widgets/amount_field.dart';
 
 /// Returns true when money was added successfully.
@@ -13,7 +14,7 @@ Future<bool> showSavingsTransferSheet({
 }) async {
   if (accounts.isEmpty) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('No account with a card available')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.noAccountWithCard)),
     );
     return false;
   }
@@ -54,7 +55,7 @@ Future<bool> showSavingsTransferSheet({
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Add to ${goal['name']}',
+                      AppLocalizations.of(context)!.addToGoal(goal['name'] as String? ?? ''),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -100,9 +101,9 @@ Future<bool> showSavingsTransferSheet({
                                     0;
                                 if (value <= 0 || accountId == null) {
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
+                                    SnackBar(
                                       content: Text(
-                                        'Choose an account and enter an amount',
+                                        AppLocalizations.of(context)!.chooseAccountAndAmount,
                                       ),
                                     ),
                                   );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppUpdateScreen extends StatelessWidget {
@@ -24,7 +25,7 @@ class AppUpdateScreen extends StatelessWidget {
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (!ok && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the update link.')),
+        SnackBar(content: Text(AppLocalizations.of(context)!.commonError)),
       );
     }
   }
@@ -58,7 +59,7 @@ class AppUpdateScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 28),
                   Text(
-                    'Update available',
+                    AppLocalizations.of(context)!.settingsCheckUpdates,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: colors.ink,
@@ -114,8 +115,8 @@ class AppUpdateScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text(
-                        'Update now',
+                      child: Text(
+                        AppLocalizations.of(context)!.commonOk,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
