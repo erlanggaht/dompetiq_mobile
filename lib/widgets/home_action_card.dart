@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:dompetiq/widgets/solid_icon_badge.dart';
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 
 class HomeActionCard extends StatelessWidget {
   final VoidCallback onIncome;
@@ -39,21 +40,21 @@ class HomeActionCard extends StatelessWidget {
           children: [
             _ActionItem(
               icon: PhosphorIconsFill.trendUp,
-              label: 'Income',
+              label: AppLocalizations.of(context)!.transactionIncome,
               color: colors.accent,
               onTap: onIncome,
             ),
             _divider(context),
             _ActionItem(
               icon: PhosphorIconsFill.trendDown,
-              label: 'Spending',
+              label: AppLocalizations.of(context)!.transactionSpending,
               color: colors.accent,
               onTap: onSpending,
             ),
             _divider(context),
             _ActionItem(
               icon: PhosphorIconsRegular.arrowsLeftRight,
-              label: 'Transfer',
+              label: AppLocalizations.of(context)!.homeTransfer,
               color: colors.accent,
               onTap: onTransfer,
             ),

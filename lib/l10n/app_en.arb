@@ -279,5 +279,20 @@
   "forgotPasswordBackToLogin": "Back to Login",
   "forgotPasswordCheckEmail": "Check your email",
   "forgotPasswordSent": "We sent a password reset link. Open it to set a new password. The link expires in 15 minutes.",
-  "forgotPinSent": "If your account has a PIN, a recovery link has been sent to your registered email. The link expires in 15 minutes."
+  "forgotPinSent": "If your account has a PIN, a recovery link has been sent to your registered email. The link expires in 15 minutes.",
+  "settingsLanguage": "Language",
+  "cardDetailMakePrimary": "Make primary",
+  "cardDetailMoveBalanceTo": "Move balance to",
+  "homeTransfer": "Transfer",
+  "transactionAdd": "Add Transaction",
+  "categorySalary": "Salary",
+  "categoryBusiness": "Business",
+  "categoryInvestment": "Investment",
+  "categoryOtherIncome": "Other Income",
+  "categoryFood": "Food",
+  "categoryShop": "Shopping",
+  "categoryTravel": "Travel",
+  "categoryEducation": "Education",
+  "categoryEmergency": "Emergency",
+  "categoryOtherSpending": "Other Spending"
 }

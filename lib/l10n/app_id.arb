@@ -279,5 +279,20 @@
   "forgotPasswordBackToLogin": "Kembali ke Login",
   "forgotPasswordCheckEmail": "Cek email Anda",
   "forgotPasswordSent": "Kami telah mengirim link reset password. Buka untuk membuat password baru. Link berlaku 15 menit.",
-  "forgotPinSent": "Jika akun Anda memiliki PIN, link pemulihan telah dikirim ke email terdaftar. Link berlaku 15 menit."
+  "forgotPinSent": "Jika akun Anda memiliki PIN, link pemulihan telah dikirim ke email terdaftar. Link berlaku 15 menit.",
+  "settingsLanguage": "Bahasa",
+  "cardDetailMakePrimary": "Jadikan utama",
+  "cardDetailMoveBalanceTo": "Pindahkan saldo ke",
+  "homeTransfer": "Transfer",
+  "transactionAdd": "Tambah Transaksi",
+  "categorySalary": "Gaji",
+  "categoryBusiness": "Bisnis",
+  "categoryInvestment": "Investasi",
+  "categoryOtherIncome": "Pemasukan Lain",
+  "categoryFood": "Makanan",
+  "categoryShop": "Belanja",
+  "categoryTravel": "Perjalanan",
+  "categoryEducation": "Pendidikan",
+  "categoryEmergency": "Darurat",
+  "categoryOtherSpending": "Pengeluaran Lain"
 }

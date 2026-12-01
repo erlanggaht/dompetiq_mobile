@@ -876,4 +876,49 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get forgotPinSent =>
       'Jika akun Anda memiliki PIN, link pemulihan telah dikirim ke email terdaftar. Link berlaku 15 menit.';
+
+  @override
+  String get settingsLanguage => 'Bahasa';
+
+  @override
+  String get cardDetailMakePrimary => 'Jadikan utama';
+
+  @override
+  String get cardDetailMoveBalanceTo => 'Pindahkan saldo ke';
+
+  @override
+  String get homeTransfer => 'Transfer';
+
+  @override
+  String get transactionAdd => 'Tambah Transaksi';
+
+  @override
+  String get categorySalary => 'Gaji';
+
+  @override
+  String get categoryBusiness => 'Bisnis';
+
+  @override
+  String get categoryInvestment => 'Investasi';
+
+  @override
+  String get categoryOtherIncome => 'Pemasukan Lain';
+
+  @override
+  String get categoryFood => 'Makanan';
+
+  @override
+  String get categoryShop => 'Belanja';
+
+  @override
+  String get categoryTravel => 'Perjalanan';
+
+  @override
+  String get categoryEducation => 'Pendidikan';
+
+  @override
+  String get categoryEmergency => 'Darurat';
+
+  @override
+  String get categoryOtherSpending => 'Pengeluaran Lain';
 }

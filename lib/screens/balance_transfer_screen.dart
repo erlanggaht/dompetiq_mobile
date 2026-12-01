@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/cache_manager.dart';
 import 'package:dompetiq/core/device_id.dart';
 import 'package:dompetiq/core/format.dart';
@@ -180,7 +181,7 @@ class _BalanceTransferScreenState extends State<BalanceTransferScreen> {
                                 const SizedBox(height: 16),
                                 OutlinedButton(
                                   onPressed: _load,
-                                  child: const Text('Retry'),
+                                  child: Text(AppLocalizations.of(context)!.commonRetry),
                                 ),
                               ],
                             ),

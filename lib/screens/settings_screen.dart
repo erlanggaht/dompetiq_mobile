@@ -187,7 +187,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context)!.commonCancel),
               ),
               FilledButton(
                 style: FilledButton.styleFrom(
@@ -265,7 +265,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context)!.commonCancel),
               ),
               FilledButton(
                 style: FilledButton.styleFrom(
@@ -436,7 +436,7 @@ class _ThemeModeSelector extends StatelessWidget {
     final mode = store?.mode ?? ThemeMode.system;
     return _SettingsTile(
       icon: PhosphorIconsRegular.palette,
-      title: 'Appearance',
+      title: AppLocalizations.of(context)!.settingsAppearance,
       subtitle: _modeLabel(mode),
       onTap: store == null
           ? null
@@ -444,7 +444,7 @@ class _ThemeModeSelector extends StatelessWidget {
               final selected = await showDialog<ThemeMode>(
                 context: context,
                 builder: (context) => SimpleDialog(
-                  title: const Text('Appearance'),
+                  title: Text(AppLocalizations.of(context)!.settingsAppearance),
                   children: [
                     for (final option in ThemeMode.values)
                       ListTile(
@@ -482,7 +482,7 @@ class _LanguageSelector extends StatelessWidget {
     final locale = store?.locale ?? const Locale('id');
     return _SettingsTile(
       icon: PhosphorIconsRegular.globe,
-      title: 'Language',
+      title: AppLocalizations.of(context)!.settingsLanguage,
       subtitle: _langLabel(locale),
       onTap: store == null
           ? null
@@ -490,7 +490,7 @@ class _LanguageSelector extends StatelessWidget {
               final selected = await showDialog<Locale>(
                 context: context,
                 builder: (context) => SimpleDialog(
-                  title: const Text('Language'),
+                  title: Text(AppLocalizations.of(context)!.settingsLanguage),
                   children: [
                     for (final option in const [Locale('id'), Locale('en')])
                       ListTile(

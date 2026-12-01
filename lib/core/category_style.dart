@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 const _categoryStyles = {
@@ -16,3 +17,31 @@ const _categoryStyles = {
 
 (IconData, Color)? categoryStyle(String name) =>
     _categoryStyles[name.toUpperCase().replaceAll(' ', '_')];
+
+String categoryLabel(BuildContext context, String name) {
+  final l = AppLocalizations.of(context)!;
+  switch (name.toUpperCase().replaceAll(' ', '_')) {
+    case 'SALARY':
+      return l.categorySalary;
+    case 'BUSINESS':
+      return l.categoryBusiness;
+    case 'INVESTMENT':
+      return l.categoryInvestment;
+    case 'OTHER_INCOME':
+      return l.categoryOtherIncome;
+    case 'FOOD':
+      return l.categoryFood;
+    case 'SHOP':
+      return l.categoryShop;
+    case 'TRAVEL':
+      return l.categoryTravel;
+    case 'EDUCATION':
+      return l.categoryEducation;
+    case 'EMERGENCY':
+      return l.categoryEmergency;
+    case 'OTHER_SPENDING':
+      return l.categoryOtherSpending;
+    default:
+      return name;
+  }
+}

@@ -876,4 +876,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get forgotPinSent =>
       'If your account has a PIN, a recovery link has been sent to your registered email. The link expires in 15 minutes.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get cardDetailMakePrimary => 'Make primary';
+
+  @override
+  String get cardDetailMoveBalanceTo => 'Move balance to';
+
+  @override
+  String get homeTransfer => 'Transfer';
+
+  @override
+  String get transactionAdd => 'Add Transaction';
+
+  @override
+  String get categorySalary => 'Salary';
+
+  @override
+  String get categoryBusiness => 'Business';
+
+  @override
+  String get categoryInvestment => 'Investment';
+
+  @override
+  String get categoryOtherIncome => 'Other Income';
+
+  @override
+  String get categoryFood => 'Food';
+
+  @override
+  String get categoryShop => 'Shopping';
+
+  @override
+  String get categoryTravel => 'Travel';
+
+  @override
+  String get categoryEducation => 'Education';
+
+  @override
+  String get categoryEmergency => 'Emergency';
+
+  @override
+  String get categoryOtherSpending => 'Other Spending';
 }

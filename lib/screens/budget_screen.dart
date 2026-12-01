@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dompetiq/core/category_style.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
@@ -350,7 +351,7 @@ class BudgetScreenState extends State<BudgetScreen> {
                             for (final category in available)
                               DropdownMenuItem<int>(
                                 value: category['categoryUserId'] as int,
-                                child: Text(category['name'] as String),
+                                child: Text(categoryLabel(context, category['name'] as String)),
                               ),
                           ],
                           onChanged: item == null

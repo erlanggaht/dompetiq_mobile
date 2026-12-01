@@ -84,7 +84,7 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
       ),
       child: Row(
         children: [
-          for (final (index, label) in _tabs.indexed)
+          for (final (index, tab) in _tabs.indexed)
             Expanded(
               child: Material(
                 color: Colors.transparent,
@@ -100,7 +100,11 @@ class _HomeProgressSectionState extends State<HomeProgressSection> {
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: Text(
-                      label,
+                      tab == 'Budget'
+                          ? AppLocalizations.of(context)!.homeBudget
+                          : tab == 'Account'
+                              ? AppLocalizations.of(context)!.homeAccount
+                              : AppLocalizations.of(context)!.homeSavings,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12.5,
@@ -293,7 +297,7 @@ class _BudgetProgressCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  item.categoryName,
+                  categoryLabel(context, item.categoryName),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

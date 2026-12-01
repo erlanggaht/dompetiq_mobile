@@ -302,7 +302,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
       ),
       child: Column(
         children: [
-          _row(AppLocalizations.of(context)!.transactionCategoryLabel, _categoryTitle),
+          _row(AppLocalizations.of(context)!.transactionCategoryLabel, _category.isEmpty ? 'Transaction' : categoryLabel(context, _category)),
           Divider(
             height: 1,
             color: context.appColors.border,

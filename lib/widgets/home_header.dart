@@ -79,7 +79,7 @@ class HomeHeader extends StatelessWidget {
                     if (savedInSavings > 0) ...[
                       const SizedBox(height: 6),
                       Text(
-                        'Saved in Savings: ${formatRupiah(savedInSavings)} (${formatRupiah(balance + savedInSavings)} total)',
+                        '${AppLocalizations.of(context)!.homeSavedInSavings}: ${formatRupiah(savedInSavings)} (${formatRupiah(balance + savedInSavings)} total)',
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.72),
                           fontSize: 12,

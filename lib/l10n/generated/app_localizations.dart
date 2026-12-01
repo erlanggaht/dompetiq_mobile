@@ -1777,6 +1777,96 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Jika akun Anda memiliki PIN, link pemulihan telah dikirim ke email terdaftar. Link berlaku 15 menit.'**
   String get forgotPinSent;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In id, this message translates to:
+  /// **'Bahasa'**
+  String get settingsLanguage;
+
+  /// No description provided for @cardDetailMakePrimary.
+  ///
+  /// In id, this message translates to:
+  /// **'Jadikan utama'**
+  String get cardDetailMakePrimary;
+
+  /// No description provided for @cardDetailMoveBalanceTo.
+  ///
+  /// In id, this message translates to:
+  /// **'Pindahkan saldo ke'**
+  String get cardDetailMoveBalanceTo;
+
+  /// No description provided for @homeTransfer.
+  ///
+  /// In id, this message translates to:
+  /// **'Transfer'**
+  String get homeTransfer;
+
+  /// No description provided for @transactionAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Tambah Transaksi'**
+  String get transactionAdd;
+
+  /// No description provided for @categorySalary.
+  ///
+  /// In id, this message translates to:
+  /// **'Gaji'**
+  String get categorySalary;
+
+  /// No description provided for @categoryBusiness.
+  ///
+  /// In id, this message translates to:
+  /// **'Bisnis'**
+  String get categoryBusiness;
+
+  /// No description provided for @categoryInvestment.
+  ///
+  /// In id, this message translates to:
+  /// **'Investasi'**
+  String get categoryInvestment;
+
+  /// No description provided for @categoryOtherIncome.
+  ///
+  /// In id, this message translates to:
+  /// **'Pemasukan Lain'**
+  String get categoryOtherIncome;
+
+  /// No description provided for @categoryFood.
+  ///
+  /// In id, this message translates to:
+  /// **'Makanan'**
+  String get categoryFood;
+
+  /// No description provided for @categoryShop.
+  ///
+  /// In id, this message translates to:
+  /// **'Belanja'**
+  String get categoryShop;
+
+  /// No description provided for @categoryTravel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perjalanan'**
+  String get categoryTravel;
+
+  /// No description provided for @categoryEducation.
+  ///
+  /// In id, this message translates to:
+  /// **'Pendidikan'**
+  String get categoryEducation;
+
+  /// No description provided for @categoryEmergency.
+  ///
+  /// In id, this message translates to:
+  /// **'Darurat'**
+  String get categoryEmergency;
+
+  /// No description provided for @categoryOtherSpending.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengeluaran Lain'**
+  String get categoryOtherSpending;
 }
 
 class _AppLocalizationsDelegate

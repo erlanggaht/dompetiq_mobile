@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
+import 'package:dompetiq/core/category_style.dart';
 
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/core/app_theme.dart';
@@ -306,12 +307,18 @@ class TransactionsScreenState extends State<TransactionsScreen> {
     );
   }
 
-  Widget _chip(String label) {
-    final selected = _filter == label;
-    final color = switch (label) {
+  Widget _chip(String value) {
+    final selected = _filter == value;
+    final color = switch (value) {
       'Income' => context.appColors.green,
       'Spending' => context.appColors.danger,
       _ => context.appColors.accent,
+    };
+    final label = switch (value) {
+      'All' => AppLocalizations.of(context)!.transactionAll,
+      'Income' => AppLocalizations.of(context)!.transactionIncome,
+      'Spending' => AppLocalizations.of(context)!.transactionSpending,
+      _ => value,
     };
     return Material(
       color: Colors.transparent,
@@ -319,8 +326,8 @@ class TransactionsScreenState extends State<TransactionsScreen> {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
-          if (_filter == label) return;
-          setState(() => _filter = label);
+          if (_filter == value) return;
+          setState(() => _filter = value);
           _apply();
         },
         borderRadius: BorderRadius.circular(10),
@@ -593,7 +600,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
             _pickerTile('All categories', _categoryId == null, 0),
             for (final category in _categories)
               _pickerTile(
-                category['name'] as String,
+                categoryLabel(context, category['name'] as String),
                 _categoryId == category['id'],
                 category['id'] as int,
               ),
@@ -642,7 +649,7 @@ class TransactionsScreenState extends State<TransactionsScreen> {
               style: const TextStyle(color: Colors.red),
             ),
             const SizedBox(height: 16),
-            ElevatedButton(onPressed: _load, child: const Text('Retry')),
+            ElevatedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
           ],
         ),
       );

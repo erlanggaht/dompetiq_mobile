@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dompetiq/core/category_style.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/app_theme.dart';
@@ -329,7 +330,7 @@ class ReportScreenState extends State<ReportScreen> {
             children: [
               Expanded(
                 child: Text(
-                  category['name'] as String? ?? '',
+                  categoryLabel(context, category['name'] as String? ?? ''),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,

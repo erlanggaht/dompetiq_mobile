@@ -343,7 +343,7 @@ class HomeScreenState extends State<HomeScreen> {
             children: [
               Text(_error!, style: TextStyle(color: context.appColors.danger)),
               const SizedBox(height: 16),
-              ElevatedButton(onPressed: _loadData, child: const Text('Retry')),
+              ElevatedButton(onPressed: _loadData, child: Text(AppLocalizations.of(context)!.commonRetry)),
             ],
           ),
         ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:dompetiq/core/category_style.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 import 'package:dompetiq/core/app_theme.dart';
 import 'package:dompetiq/core/format.dart';
 import 'package:dompetiq/feat/transaction/transaction_service.dart';
@@ -314,10 +315,10 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                           )
                         : Text(
                             widget.transaction != null
-                                ? 'Save Changes'
+                                ? AppLocalizations.of(context)!.commonSave
                                 : _type == 'Income'
-                                ? 'Add Income'
-                                : 'Add Spending',
+                                ? AppLocalizations.of(context)!.transactionAddIncome
+                                : AppLocalizations.of(context)!.transactionAddSpending,
                             style: TextStyle(
                               fontSize: 15.5,
                               fontWeight: FontWeight.w600,
@@ -345,7 +346,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
                 style: const TextStyle(color: Colors.red),
               ),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: const Text('Retry')),
+              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
             ],
           ),
         ),
@@ -374,8 +375,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
             const SizedBox(width: 10),
             Text(
               widget.transaction != null
-                  ? 'Edit Transaction'
-                  : 'Add Transaction',
+                  ? AppLocalizations.of(context)!.transactionEdit
+                  : AppLocalizations.of(context)!.transactionAdd,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
@@ -394,8 +395,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           ),
           child: Row(
             children: [
-              _typeTab('Income', 'Income', context.appColors.green),
-              _typeTab('Spending', 'Spending', context.appColors.danger),
+              _typeTab(AppLocalizations.of(context)!.transactionIncome, 'Income', context.appColors.green),
+              _typeTab(AppLocalizations.of(context)!.transactionSpending, 'Spending', context.appColors.danger),
             ],
           ),
         ),
@@ -636,7 +637,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
           ),
           const SizedBox(height: 7),
           Text(
-            name,
+            categoryLabel(context, name),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dompetiq/l10n/generated/app_localizations.dart';
 
 Future<bool> confirmLogout(
   BuildContext context, {
@@ -12,7 +13,7 @@ Future<bool> confirmLogout(
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(AppLocalizations.of(context)!.commonCancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),

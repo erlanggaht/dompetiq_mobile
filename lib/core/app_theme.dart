@@ -22,7 +22,7 @@ class AppColors extends ThemeExtension<AppColors> {
     ink: Color(0xFF101828),
     grey: Color(0xFF667085),
     border: Color(0xFFE4E7EC),
-    accent: Color(0xFF3B62FF),
+    accent: Color(0xFF2077BE),
     green: Color(0xFF16A34A),
     danger: Color(0xFFD92D20),
   );

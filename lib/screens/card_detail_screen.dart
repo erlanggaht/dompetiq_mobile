@@ -58,7 +58,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
             child: ListView(
               shrinkWrap: true,
               children: [
-                const ListTile(title: Text('Move balance to')),
+                ListTile(title: Text(AppLocalizations.of(context)!.cardDetailMoveBalanceTo)),
                 for (final other in widget.cards.where(
                   (item) =>
                       item['rekeningUserId'] != widget.card['rekeningUserId'],
@@ -121,7 +121,7 @@ class _CardDetailScreenState extends State<CardDetailScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.star_outline),
-              title: const Text('Make primary'),
+              title: Text(AppLocalizations.of(context)!.cardDetailMakePrimary),
               onTap: () async {
                 await _service.setPrimary(widget.card['rekeningUserId'] as int);
                 if (context.mounted) {
