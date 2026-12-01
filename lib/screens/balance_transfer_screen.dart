@@ -181,7 +181,9 @@ class _BalanceTransferScreenState extends State<BalanceTransferScreen> {
                                 const SizedBox(height: 16),
                                 OutlinedButton(
                                   onPressed: _load,
-                                  child: Text(AppLocalizations.of(context)!.commonRetry),
+                                  child: Text(
+                                    AppLocalizations.of(context)!.commonRetry,
+                                  ),
                                 ),
                               ],
                             ),
@@ -214,7 +216,10 @@ class _BalanceTransferScreenState extends State<BalanceTransferScreen> {
                                     ),
                                   ),
                               ],
-                              onChanged: (v) => setState(() => _fromId = v),
+                              onChanged: (v) => setState(() {
+                                _fromId = v;
+                                if (_toId == v) _toId = null;
+                              }),
                             ),
                             const SizedBox(height: 18),
                             Text(
@@ -227,7 +232,14 @@ class _BalanceTransferScreenState extends State<BalanceTransferScreen> {
                             ),
                             const SizedBox(height: 6),
                             DropdownButtonFormField<int>(
-                              initialValue: _toId,
+                              initialValue:
+                                  _accounts.any(
+                                    (a) =>
+                                        (a['id'] as num).toInt() == _toId &&
+                                        (a['id'] as num).toInt() != _fromId,
+                                  )
+                                  ? _toId
+                                  : null,
                               decoration: const InputDecoration(
                                 labelText: 'To',
                                 border: OutlineInputBorder(),

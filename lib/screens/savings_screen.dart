@@ -163,7 +163,10 @@ class SavingsScreenState extends State<SavingsScreen> {
             children: [
               Text(_error!, textAlign: TextAlign.center),
               const SizedBox(height: 16),
-              OutlinedButton(onPressed: _load, child: Text(AppLocalizations.of(context)!.commonRetry)),
+              OutlinedButton(
+                onPressed: _load,
+                child: Text(AppLocalizations.of(context)!.commonRetry),
+              ),
             ],
           ),
         ),
@@ -316,9 +319,7 @@ class SavingsScreenState extends State<SavingsScreen> {
                     20,
                     20,
                     20,
-                    bottom == null
-                        ? MediaQuery.of(context).viewInsets.bottom + 24
-                        : 20,
+                    MediaQuery.of(context).viewInsets.bottom + 24,
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -496,7 +497,11 @@ class SavingsScreenState extends State<SavingsScreen> {
             style: FilledButton.styleFrom(
               backgroundColor: context.appColors.accent,
             ),
-            child: Text(saving ? AppLocalizations.of(context)!.commonLoading : AppLocalizations.of(context)!.commonSave),
+            child: Text(
+              saving
+                  ? AppLocalizations.of(context)!.commonLoading
+                  : AppLocalizations.of(context)!.commonSave,
+            ),
           ),
         ),
       ],

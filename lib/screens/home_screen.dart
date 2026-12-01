@@ -218,7 +218,10 @@ class HomeScreenState extends State<HomeScreen> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
           ),
-      title: Text(item['title'] as String? ?? AppLocalizations.of(context)!.homeTransferToSavings),
+          title: Text(
+            item['title'] as String? ??
+                AppLocalizations.of(context)!.homeTransferToSavings,
+          ),
           content: Text(
             'Saving Goal: ${item['categoryLabel']}\n'
             'Nominal: ${item['amount']}\n'
@@ -228,7 +231,7 @@ class HomeScreenState extends State<HomeScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-               child: Text(AppLocalizations.of(context)!.homeClose),
+              child: Text(AppLocalizations.of(context)!.homeClose),
             ),
           ],
         ),
@@ -343,7 +346,10 @@ class HomeScreenState extends State<HomeScreen> {
             children: [
               Text(_error!, style: TextStyle(color: context.appColors.danger)),
               const SizedBox(height: 16),
-              ElevatedButton(onPressed: _loadData, child: Text(AppLocalizations.of(context)!.commonRetry)),
+              ElevatedButton(
+                onPressed: _loadData,
+                child: Text(AppLocalizations.of(context)!.commonRetry),
+              ),
             ],
           ),
         ),
@@ -378,13 +384,18 @@ class HomeScreenState extends State<HomeScreen> {
                     HomeActionCard(
                       onIncome: () => _openTransactionForm('Income'),
                       onSpending: () => _openTransactionForm('Spending'),
-                      onTransfer: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              const BalanceTransferScreen(showBottomNav: true),
-                        ),
-                      ),
+                      onTransfer: () async {
+                        final changed = await Navigator.push<bool>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => BalanceTransferScreen(
+                              showBottomNav: true,
+                              onChanged: _loadData,
+                            ),
+                          ),
+                        );
+                        if (changed == true && mounted) await _loadData();
+                      },
                     ),
                     const SizedBox(height: 28),
                     HomeProgressSection(

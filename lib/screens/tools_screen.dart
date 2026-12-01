@@ -121,7 +121,9 @@ class ToolsScreen extends StatelessWidget {
         null,
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => ProfileScreen(onDataReset: () {})),
+          MaterialPageRoute(
+            builder: (_) => ProfileScreen(onDataReset: onChanged),
+          ),
         ),
       ),
       _Tool(
@@ -130,7 +132,9 @@ class ToolsScreen extends StatelessWidget {
         null,
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+          MaterialPageRoute(
+            builder: (_) => SettingsScreen(onDataReset: onChanged),
+          ),
         ),
       ),
     ];
